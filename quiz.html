@@ -1,0 +1,458 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Quiz Arena | ANIME WORLD</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.quiz-page {
+    padding: 35px;
+    min-height: 100vh;
+    color: #eee;
+}
+
+.quiz-header {
+    margin-bottom: 25px;
+}
+
+.quiz-tag {
+    color: #ed1727;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.quiz-header h1 {
+    font-family: Orbitron, sans-serif;
+    color: #ed1727;
+    font-size: clamp(26px,4vw,38px);
+    margin-bottom: 10px;
+}
+
+.quiz-header p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.quiz-card {
+    max-width: 760px;
+    background: linear-gradient(145deg,#191414,#0d0d0d);
+    border: 1px solid #382020;
+    border-radius: 14px;
+    padding: 28px;
+    margin-top: 25px;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+#progress {
+    color: #ed1727;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.quiz-score {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background: #302525;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg,#8c0015,#ff3030);
+    transition: width .3s ease;
+}
+
+.question {
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+.answer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #211919;
+    padding: 15px;
+    margin: 11px 0;
+    border: 1px solid #352323;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.answer:hover {
+    border-color: #ed1727;
+    background: #291719;
+}
+
+.answer:has(input:checked) {
+    border-color: #ed1727;
+    background: #301719;
+}
+
+.answer input {
+    accent-color: #ed1727;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.answer.disabled {
+    cursor: default;
+    opacity: .8;
+}
+
+.quiz-btn {
+    background: #c91528;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 13px 25px;
+    cursor: pointer;
+    margin-top: 18px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.quiz-btn:hover {
+    background: #ed1727;
+    transform: translateY(-2px);
+}
+
+#feedback {
+    margin-top: 18px;
+    color: #ff7777;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.result-screen {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.result-screen h2 {
+    font-family: Orbitron,sans-serif;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.result-number {
+    color: #ed1727;
+    font-family: Orbitron,sans-serif;
+    font-size: 55px;
+    margin: 15px 0;
+}
+
+.result-message {
+    color: #bbb;
+    line-height: 1.7;
+}
+
+.result-label {
+    color: #ed1727;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+@media(max-width:700px) {
+    .quiz-page {
+        padding: 20px;
+    }
+
+    .quiz-card {
+        padding: 20px;
+    }
+
+    .question {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">ANIME<span>WORLD</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html">Anime Library</a>
+        <a href="character-hub.html">Character Universe</a>
+        <a href="characters.html">Character Database</a>
+        <a href="battle.html">Battle Arena</a>
+        <a href="rankings.html">Power Rankings</a>
+        <a href="quiz.html" class="active">Anime Quiz</a>
+        <a href="personality.html">Personality Test</a>
+        <a href="generator.html">Random Generator</a>
+        <a href="community.html">Community</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+<div class="quiz-page">
+
+<header class="quiz-header">
+    <div class="quiz-tag">TEST YOUR KNOWLEDGE</div>
+    <h1>ANIME QUIZ ARENA</h1>
+    <p>
+        Challenge yourself with questions from different anime universes.
+        Answer correctly and prove your anime knowledge!
+    </p>
+</header>
+
+<section class="quiz-card" id="quizCard">
+
+    <div class="quiz-top">
+        <p id="progress">QUESTION 1 / 8</p>
+        <span class="quiz-score" id="liveScore">SCORE: 0</span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div id="questionArea"></div>
+
+    <button class="quiz-btn" id="nextBtn" type="button">
+        SUBMIT ANSWER
+    </button>
+
+    <p id="feedback" aria-live="polite"></p>
+
+</section>
+
+</div>
+</main>
+
+<script>
+const questions = [
+    {
+        q: "Who was Naruto's first team leader?",
+        a: ["Kakashi", "Jiraiya", "Iruka", "Yamato"],
+        c: 0
+    },
+    {
+        q: "What is the name of Luffy's crew?",
+        a: ["Red Hair Pirates", "Straw Hat Pirates", "Heart Pirates", "Whitebeard Pirates"],
+        c: 1
+    },
+    {
+        q: "Who is Yuji Itadori's teacher?",
+        a: ["Nanami", "Gojo", "Geto", "Todo"],
+        c: 1
+    },
+    {
+        q: "What is Ichigo's Zanpakuto called?",
+        a: ["Zangetsu", "Senbonzakura", "Zabimaru", "Kyoka Suigetsu"],
+        c: 0
+    },
+    {
+        q: "Who is the Flame Hashira?",
+        a: ["Giyu", "Sanemi", "Rengoku", "Tengen"],
+        c: 2
+    },
+    {
+        q: "What is Eren's hometown?",
+        a: ["Shiganshina", "Trost", "Mitras", "Liberio"],
+        c: 0
+    },
+    {
+        q: "Who created the Shadow Clone Technique?",
+        a: ["Sasuke", "Tobirama", "Hashirama", "Minato"],
+        c: 1
+    },
+    {
+        q: "Which fruit did Luffy originally believe he had eaten?",
+        a: ["Flame-Flame Fruit", "Dark-Dark Fruit", "Gum-Gum Fruit", "Ice-Ice Fruit"],
+        c: 2
+    }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const area = document.getElementById("questionArea");
+const next = document.getElementById("nextBtn");
+const feedback = document.getElementById("feedback");
+const progress = document.getElementById("progress");
+const liveScore = document.getElementById("liveScore");
+const progressFill = document.getElementById("progressFill");
+
+function showQuestion() {
+    answered = false;
+    feedback.textContent = "";
+
+    next.disabled = false;
+    next.textContent = "SUBMIT ANSWER";
+
+    progress.textContent =
+        "QUESTION " + (current + 1) + " / " + questions.length;
+
+    liveScore.textContent = "SCORE: " + score;
+
+    progressFill.style.width =
+        (current / questions.length * 100) + "%";
+
+    const item = questions[current];
+
+    area.replaceChildren();
+
+    const heading = document.createElement("div");
+    heading.className = "question";
+    heading.textContent = item.q;
+
+    area.appendChild(heading);
+
+    item.a.forEach((answer, index) => {
+        const label = document.createElement("label");
+        label.className = "answer";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "answer";
+        radio.value = index;
+
+        const span = document.createElement("span");
+        span.textContent = answer;
+
+        label.append(radio, span);
+        area.appendChild(label);
+    });
+}
+
+function submitAnswer() {
+    if (answered) {
+        current++;
+
+        if (current < questions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+
+        return;
+    }
+
+    const selected = area.querySelector("input:checked");
+
+    if (!selected) {
+        feedback.textContent = "Choose an answer first!";
+        return;
+    }
+
+    const correct = Number(selected.value) === questions[current].c;
+
+    if (correct) {
+        score++;
+        feedback.textContent = "CORRECT! Well done.";
+    } else {
+        feedback.textContent =
+            "NOT QUITE! Correct answer: " +
+            questions[current].a[questions[current].c];
+    }
+
+    answered = true;
+
+    area.querySelectorAll("input").forEach(input => {
+        input.disabled = true;
+        input.closest(".answer").classList.add("disabled");
+    });
+
+    liveScore.textContent = "SCORE: " + score;
+
+    next.textContent =
+        current === questions.length - 1
+        ? "SEE MY RESULT"
+        : "CONTINUE";
+}
+
+function showResult() {
+    progress.textContent = "QUIZ COMPLETED";
+    liveScore.textContent = "FINAL SCORE";
+    progressFill.style.width = "100%";
+
+    area.replaceChildren();
+
+    const screen = document.createElement("div");
+    screen.className = "result-screen";
+
+    const label = document.createElement("div");
+    label.className = "result-label";
+    label.textContent = "YOUR FINAL SCORE";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "QUIZ COMPLETED";
+
+    const result = document.createElement("div");
+    result.className = "result-number";
+    result.textContent = score + " / " + questions.length;
+
+    const message = document.createElement("p");
+    message.className = "result-message";
+
+    if (score === 8) {
+        message.textContent = "ANIME MASTER! Incredible knowledge!";
+    } else if (score >= 5) {
+        message.textContent = "GREAT ANIME KNOWLEDGE! Keep it up!";
+    } else if (score >= 3) {
+        message.textContent = "GOOD TRY! Keep exploring anime!";
+    } else {
+        message.textContent = "TIME TO EXPLORE MORE ANIME!";
+    }
+
+    screen.append(label, heading, result, message);
+    area.appendChild(screen);
+
+    feedback.textContent = "";
+    next.textContent = "PLAY AGAIN";
+}
+
+function restartQuiz() {
+    current = 0;
+    score = 0;
+    answered = false;
+    showQuestion();
+}
+
+next.addEventListener("click", () => {
+    if (current >= questions.length) {
+        restartQuiz();
+        return;
+    }
+
+    submitAnswer();
+});
+
+showQuestion();
+</script>
+
+</body>
+</html>
+```

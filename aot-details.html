@@ -1,0 +1,349 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attack on Titan | ANIME WORLD</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.details-page { padding:35px; min-height:100vh; }
+
+.details-hero {
+    min-height:390px;
+    display:flex;
+    align-items:center;
+    padding:45px;
+    border:1px solid #392020;
+    border-radius:14px;
+    overflow:hidden;
+    background:
+    linear-gradient(90deg,#080808 5%,rgba(8,8,8,.85) 45%,rgba(8,8,8,.2)),
+    url("images/fortress-battle.jpg") center/cover;
+}
+
+.details-content { max-width:620px; }
+
+.details-tag {
+    color:#ed1727;
+    letter-spacing:4px;
+    font-weight:bold;
+}
+
+.details-content h1 {
+    font-family:Orbitron,sans-serif;
+    font-size:clamp(35px,6vw,65px);
+    margin:15px 0;
+}
+
+.details-content p {
+    color:#ccc;
+    font-size:17px;
+    line-height:1.7;
+}
+
+.details-meta {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:22px 0;
+}
+
+.details-meta span {
+    background:#211414;
+    border:1px solid #542020;
+    padding:9px 15px;
+    border-radius:5px;
+    color:#eee;
+}
+
+.details-button {
+    display:inline-block;
+    background:#ed1727;
+    color:white;
+    text-decoration:none;
+    padding:13px 24px;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+.details-section {
+    margin-top:35px;
+    background:#111010;
+    border:1px solid #292020;
+    border-radius:12px;
+    padding:28px;
+}
+
+.details-section h2 {
+    font-family:Orbitron,sans-serif;
+    color:#ed1727;
+    margin-bottom:16px;
+}
+
+.details-section p {
+    color:#ccc;
+    line-height:1.8;
+}
+
+.details-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.detail-box {
+    background:#191515;
+    padding:18px;
+    border-radius:8px;
+}
+
+.detail-box strong {
+    color:#ed1727;
+    display:block;
+    margin-bottom:8px;
+}
+
+.back-link {
+    display:inline-block;
+    color:#ed1727;
+    text-decoration:none;
+    margin-bottom:20px;
+}
+
+.character-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.character-card {
+    background:#191515;
+    border:1px solid #392020;
+    border-radius:10px;
+    padding:22px;
+    transition:.3s;
+}
+
+.character-card:hover {
+    transform:translateY(-5px);
+    border-color:#ed1727;
+    box-shadow:0 0 18px rgba(237,23,39,.15);
+}
+
+.character-symbol {
+    height:125px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#351010,#100b0b);
+    border-radius:8px;
+    color:#ed1727;
+    font-size:42px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.character-card h3 {
+    color:#fff;
+    margin-bottom:10px;
+}
+
+.character-card p {
+    color:#aaa;
+    line-height:1.6;
+    font-size:14px;
+}
+
+.character-link {
+    display:inline-block;
+    margin-top:17px;
+    color:#ed1727;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.character-link:hover { color:white; }
+
+.explore-link {
+    display:inline-block;
+    color:#ed1727;
+    text-decoration:none;
+    font-weight:bold;
+    margin-top:12px;
+}
+
+@media(max-width:700px) {
+    .details-page { padding:18px; }
+    .details-hero { padding:25px; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">ANIME<span>WORLD</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html" class="active">Anime Library</a>
+        <a href="character-hub.html">Character Universe</a>
+        <a href="characters.html">Character Database</a>
+        <a href="battle.html">Battle Arena</a>
+        <a href="rankings.html">Power Rankings</a>
+        <a href="index.html#quiz">Anime Quiz</a>
+        <a href="index.html#personality">Personality Test</a>
+        <a href="index.html#generator">Random Generator</a>
+        <a href="index.html#community">Community</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+<div class="details-page">
+
+<a href="library.html" class="back-link">← BACK TO ANIME LIBRARY</a>
+
+<section class="details-hero">
+<div class="details-content">
+    <div class="details-tag">ANIME PROFILE</div>
+    <h1>ATTACK ON TITAN</h1>
+
+    <p>
+        Humanity lives behind enormous walls to survive a world
+        threatened by Titans. Follow Eren Yeager and his companions
+        as they uncover the mysteries behind their dangerous world.
+    </p>
+
+    <div class="details-meta">
+        <span>Action</span>
+        <span>Drama</span>
+        <span>Fantasy</span>
+        <span>Dark Fantasy</span>
+    </div>
+
+    <a href="library.html" class="details-button">EXPLORE MORE ANIME</a>
+</div>
+</section>
+
+<section class="details-section">
+<h2>ABOUT THE ANIME</h2>
+<p>
+    Attack on Titan follows Eren Yeager, Mikasa Ackerman and
+    Armin Arlert in a world where humanity struggles to survive
+    against mysterious giant creatures known as Titans. Their
+    journey reveals secrets about the walls, the Titans and the
+    history of their world.
+</p>
+</section>
+
+<section class="details-section">
+<h2>ANIME INFORMATION</h2>
+
+<div class="details-grid">
+    <div class="detail-box">
+        <strong>UNIVERSE</strong>
+        Attack on Titan
+    </div>
+
+    <div class="detail-box">
+        <strong>GENRES</strong>
+        Action, Drama, Fantasy
+    </div>
+
+    <div class="detail-box">
+        <strong>MAIN CHARACTER</strong>
+        Eren Yeager
+    </div>
+
+    <div class="detail-box">
+        <strong>THEMES</strong>
+        Freedom, Survival, Sacrifice
+    </div>
+</div>
+</section>
+
+<section class="details-section">
+<h2>FEATURED <span>CHARACTERS</span></h2>
+
+<div class="character-grid">
+
+    <div class="character-card">
+        <div class="character-symbol">EY</div>
+        <h3>Eren Yeager</h3>
+        <p>
+            A central figure in humanity's struggle against the Titans.
+            His journey is shaped by his pursuit of freedom and the
+            powers connected to the Titan mysteries.
+        </p>
+        <a class="character-link"
+           href="characters.html?search=Eren%20Yeager&anime=AOT">
+           VIEW CHARACTER →
+        </a>
+    </div>
+
+    <div class="character-card">
+        <div class="character-symbol">LA</div>
+        <h3>Levi Ackerman</h3>
+        <p>
+            Humanity's strongest soldier, known for exceptional
+            combat skill, speed, precision and leadership
+            on the battlefield.
+        </p>
+        <a class="character-link"
+           href="characters.html?search=Levi%20Ackerman&anime=AOT">
+           VIEW CHARACTER →
+        </a>
+    </div>
+
+</div>
+</section>
+
+<section class="details-section">
+<h2>WHY WATCH ATTACK ON TITAN?</h2>
+<p>
+    Discover a mysterious world, complex characters, unexpected
+    revelations and a gripping story about freedom, survival
+    and humanity.
+</p>
+</section>
+
+<section class="details-section">
+<h2>EXPLORE <span>CHARACTER UNIVERSE</span></h2>
+
+<div class="details-grid">
+
+    <div class="detail-box">
+        <strong>CHARACTER DATABASE</strong>
+        Explore character profiles and abilities.
+        <a href="characters.html" class="explore-link">OPEN DATABASE →</a>
+    </div>
+
+    <div class="detail-box">
+        <strong>POWER RANKINGS</strong>
+        Discover character rankings and analysis.
+        <a href="rankings.html" class="explore-link">VIEW RANKINGS →</a>
+    </div>
+
+    <div class="detail-box">
+        <strong>BATTLE ARENA</strong>
+        Compare characters through battle statistics.
+        <a href="battle.html" class="explore-link">ENTER ARENA →</a>
+    </div>
+
+    <div class="detail-box">
+        <strong>CHARACTER UNIVERSE</strong>
+        Explore the complete character section.
+        <a href="character-hub.html" class="explore-link">EXPLORE HUB →</a>
+    </div>
+
+</div>
+</section>
+
+</div>
+</main>
+
+</body>
+</html>
+```

@@ -1,0 +1,602 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Generator | ANIME WORLD</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.generator-page {
+    margin-left:245px;
+    padding:35px;
+    min-height:100vh;
+}
+
+.header {
+    margin-bottom:28px;
+}
+
+.header h1 {
+    font-family:Orbitron,sans-serif;
+    color:#ed1727;
+    font-size:30px;
+    letter-spacing:1px;
+}
+
+.header p {
+    color:#aaa;
+    margin-top:10px;
+    line-height:1.7;
+}
+
+.generator-panel {
+    max-width:900px;
+    padding:30px;
+    background:linear-gradient(145deg,#1b1012,#100d0e);
+    border:1px solid #67202a;
+    border-radius:14px;
+    box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+.panel-heading {
+    color:#fff;
+    font-family:Orbitron,sans-serif;
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.panel-description {
+    color:#999;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.generator-panel label {
+    display:block;
+    margin-bottom:10px;
+    color:#ddd;
+    font-weight:bold;
+    font-size:13px;
+    letter-spacing:1px;
+}
+
+.generator-panel select {
+    width:100%;
+    padding:14px;
+    background:#201719;
+    color:white;
+    border:1px solid #66303a;
+    border-radius:7px;
+    margin-bottom:18px;
+    font:inherit;
+    outline:none;
+}
+
+.generator-panel select:focus {
+    border-color:#ed1727;
+    box-shadow:0 0 0 3px rgba(237,23,39,.12);
+}
+
+.character-count {
+    color:#999;
+    font-size:13px;
+    margin-bottom:22px;
+}
+
+.character-count span {
+    color:#ff5a67;
+    font-weight:bold;
+}
+
+.generate-btn {
+    width:100%;
+    padding:16px;
+    background:linear-gradient(100deg,#b90f20,#ed1727);
+    color:white;
+    border:0;
+    border-radius:7px;
+    font-weight:bold;
+    font-size:16px;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.generate-btn:hover {
+    background:#ff3547;
+    transform:translateY(-2px);
+    box-shadow:0 8px 22px rgba(237,23,39,.2);
+}
+
+.result-card {
+    display:none;
+    max-width:900px;
+    margin-top:25px;
+    padding:30px;
+    background:linear-gradient(140deg,#281216,#111);
+    border:1px solid #a11c2b;
+    border-radius:14px;
+    animation:resultAppear .35s ease;
+}
+
+@keyframes resultAppear {
+    from {
+        opacity:0;
+        transform:translateY(12px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.result-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    border-bottom:1px solid #492027;
+    padding-bottom:18px;
+}
+
+.result-tag {
+    color:#ff5a67;
+    font-size:12px;
+    letter-spacing:2px;
+    font-weight:bold;
+}
+
+.result-number {
+    color:#aaa;
+    font-size:12px;
+}
+
+.character-name {
+    font-family:Orbitron,sans-serif;
+    font-size:29px;
+    color:white;
+    margin:23px 0 8px;
+}
+
+.anime-name {
+    display:inline-block;
+    color:#ff6977;
+    background:rgba(237,23,39,.1);
+    border:1px solid rgba(237,23,39,.3);
+    padding:7px 12px;
+    border-radius:5px;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.result-card h3 {
+    color:#ff6977;
+    font-family:Orbitron,sans-serif;
+    font-size:15px;
+    margin:25px 0 10px;
+}
+
+.result-card p {
+    color:#ccc;
+    line-height:1.8;
+}
+
+.result-card ul {
+    color:#ccc;
+    padding-left:22px;
+    line-height:1.9;
+}
+
+.result-card li::marker {
+    color:#ed1727;
+}
+
+.result-actions {
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:28px;
+}
+
+.generate-again {
+    padding:13px 20px;
+    background:#ed1727;
+    color:white;
+    border:0;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.generate-again:hover {
+    background:#ff3547;
+    transform:translateY(-2px);
+}
+
+.reset-btn {
+    padding:13px 20px;
+    background:#211719;
+    color:#ddd;
+    border:1px solid #66303a;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.reset-btn:hover {
+    border-color:#ed1727;
+    color:white;
+}
+
+.generator-note {
+    color:#777;
+    font-size:12px;
+    margin-top:18px;
+    line-height:1.6;
+}
+
+@media(max-width:750px) {
+    .generator-page {
+        margin-left:0;
+        padding:20px;
+    }
+
+    .generator-panel,
+    .result-card {
+        padding:20px;
+    }
+
+    .header h1 {
+        font-size:23px;
+    }
+
+    .character-name {
+        font-size:23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">ANIME<span>WORLD</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html">Anime Library</a>
+        <a href="character-hub.html">Character Universe</a>
+        <a href="characters.html">Character Database</a>
+        <a href="battle.html">Battle Arena</a>
+        <a href="rankings.html">Power Rankings</a>
+        <a href="quiz.html">Anime Quiz</a>
+        <a href="personality.html">Personality Test</a>
+        <a href="generator.html" class="active">Random Generator</a>
+        <a href="community.html">Community</a>
+    </nav>
+</aside>
+
+<main class="generator-page">
+
+<header class="header">
+    <h1>RANDOM CHARACTER GENERATOR</h1>
+    <p>Discover a random legendary character from your favourite anime universe. Every roll brings a new possibility.</p>
+</header>
+
+<section class="generator-panel">
+
+    <h2 class="panel-heading">CHARACTER DISCOVERY</h2>
+
+    <p class="panel-description">
+        Select an anime universe or explore all available universes to discover your next random character.
+    </p>
+
+    <label for="animeSelect">SELECT ANIME UNIVERSE</label>
+
+    <select id="animeSelect">
+        <option value="all">All Anime Universes</option>
+        <option value="Naruto">Naruto</option>
+        <option value="One Piece">One Piece</option>
+        <option value="Jujutsu Kaisen">Jujutsu Kaisen</option>
+        <option value="Bleach">Bleach</option>
+        <option value="Demon Slayer">Demon Slayer</option>
+        <option value="Attack on Titan">Attack on Titan</option>
+    </select>
+
+    <div class="character-count" id="characterCount">
+        Available characters: <span>16</span>
+    </div>
+
+    <button class="generate-btn" id="generateButton" type="button">
+        ⚄ GENERATE RANDOM CHARACTER
+    </button>
+
+    <p class="generator-note">
+        Your selection is random. The generator avoids repeating the previous result whenever another character is available.
+    </p>
+
+</section>
+
+<section class="result-card" id="resultCard" aria-live="polite">
+
+    <div class="result-top">
+        <div class="result-tag">YOUR RANDOM CHARACTER</div>
+        <div class="result-number" id="resultNumber">DISCOVERY #1</div>
+    </div>
+
+    <div class="character-name" id="characterName"></div>
+
+    <div class="anime-name" id="animeName"></div>
+
+    <h3>CHARACTER OVERVIEW</h3>
+    <p id="description"></p>
+
+    <h3>SIGNATURE ABILITIES</h3>
+    <ul id="abilities"></ul>
+
+    <h3>SPECIAL INFORMATION</h3>
+    <p id="special"></p>
+
+    <div class="result-actions">
+        <button class="generate-again" id="generateAgain" type="button">
+            GENERATE AGAIN ↻
+        </button>
+
+        <button class="reset-btn" id="resetGenerator" type="button">
+            CHANGE UNIVERSE
+        </button>
+    </div>
+
+</section>
+
+</main>
+
+<script>
+const characters = [
+
+{
+name:"Naruto Uzumaki",
+anime:"Naruto",
+description:"A determined shinobi who dreams of becoming Hokage and protecting his friends.",
+abilities:["Shadow Clone Jutsu","Rasengan","Sage Mode","Six Paths Sage Mode"],
+special:"Known for his enormous chakra reserves, adaptability and never-give-up attitude."
+},
+
+{
+name:"Sasuke Uchiha",
+anime:"Naruto",
+description:"A highly talented shinobi from the Uchiha clan with exceptional visual abilities.",
+abilities:["Sharingan","Rinnegan (earlier in the story)","Chidori","Amaterasu"],
+special:"A master of powerful ocular techniques and strategic combat."
+},
+
+{
+name:"Madara Uchiha",
+anime:"Naruto",
+description:"One of the most legendary Uchiha warriors in shinobi history.",
+abilities:["Sharingan","Rinnegan","Susanoo","Wood Release"],
+special:"Famous for his overwhelming battlefield presence and combat experience."
+},
+
+{
+name:"Kakashi Hatake",
+anime:"Naruto",
+description:"The Copy Ninja, known for his intelligence and experience.",
+abilities:["Lightning Blade","Sharingan (former)","Earth Style","Shadow Clone Jutsu"],
+special:"A highly tactical shinobi and respected mentor."
+},
+
+{
+name:"Monkey D. Luffy",
+anime:"One Piece",
+description:"A fearless pirate captain pursuing the dream of becoming Pirate King.",
+abilities:["Gear 5","Observation Haki","Armament Haki","Conqueror's Haki"],
+special:"His creativity and determination make him an unpredictable fighter."
+},
+
+{
+name:"Roronoa Zoro",
+anime:"One Piece",
+description:"A dedicated swordsman who aims to become the world's greatest swordsman.",
+abilities:["Three Sword Style","Advanced Haki","King of Hell techniques"],
+special:"Known for extraordinary endurance and swordsmanship."
+},
+
+{
+name:"Shanks",
+anime:"One Piece",
+description:"A powerful pirate captain respected throughout the Grand Line.",
+abilities:["Conqueror's Haki","Advanced Haki applications","Swordsmanship"],
+special:"His exceptional Haki and influence make him a major figure in the pirate world."
+},
+
+{
+name:"Satoru Gojo",
+anime:"Jujutsu Kaisen",
+description:"The strongest modern jujutsu sorcerer, possessing the Six Eyes and Limitless.",
+abilities:["Infinity","Blue","Red","Hollow Purple","Unlimited Void"],
+special:"His spatial techniques provide extraordinary offensive and defensive capabilities."
+},
+
+{
+name:"Yuji Itadori",
+anime:"Jujutsu Kaisen",
+description:"A physically gifted sorcerer whose abilities grow significantly throughout the series.",
+abilities:["Black Flash","Blood Manipulation","Shrine","Reverse Cursed Technique","Domain Expansion"],
+special:"His soul-related combat abilities become especially important in the later story."
+},
+
+{
+name:"Ryomen Sukuna",
+anime:"Jujutsu Kaisen",
+description:"The legendary King of Curses, possessing extraordinary cursed energy and technique mastery.",
+abilities:["Dismantle","Cleave","Malevolent Shrine","Fire technique"],
+special:"A highly experienced combatant with exceptional technical skill."
+},
+
+{
+name:"Ichigo Kurosaki",
+anime:"Bleach",
+description:"A Substitute Soul Reaper whose heritage connects several supernatural power systems.",
+abilities:["Getsuga Tensho","True Zangetsu","Hollow powers","True Bankai"],
+special:"His unique heritage gives him extraordinary combat potential."
+},
+
+{
+name:"Sosuke Aizen",
+anime:"Bleach",
+description:"An exceptionally intelligent and powerful former Soul Reaper captain.",
+abilities:["Kyoka Suigetsu","High-level Kido","Immense spiritual pressure"],
+special:"His complete hypnosis ability and strategic intelligence make him dangerous."
+},
+
+{
+name:"Tanjiro Kamado",
+anime:"Demon Slayer",
+description:"A compassionate swordsman who fights demons to protect humanity and his sister.",
+abilities:["Water Breathing","Sun Breathing","Hinokami Kagura","Transparent World"],
+special:"His determination and enhanced perception are central to his growth."
+},
+
+{
+name:"Kyojuro Rengoku",
+anime:"Demon Slayer",
+description:"The Flame Hashira, famous for his courage and dedication.",
+abilities:["Flame Breathing","Advanced swordsmanship","Exceptional combat spirit"],
+special:"A highly skilled swordsman with remarkable determination."
+},
+
+{
+name:"Eren Yeager",
+anime:"Attack on Titan",
+description:"A central figure whose Titan powers change the course of humanity's history.",
+abilities:["Attack Titan","Founding Titan","War Hammer Titan"],
+special:"His combination of Titan powers gives him enormous large-scale influence."
+},
+
+{
+name:"Levi Ackerman",
+anime:"Attack on Titan",
+description:"Humanity's strongest soldier, renowned for exceptional combat skill.",
+abilities:["ODM Gear mastery","Exceptional reflexes","Precision swordsmanship"],
+special:"His speed, experience and precision make him an extraordinary human combatant."
+}
+
+];
+
+const animeSelect = document.getElementById("animeSelect");
+const characterCount = document.getElementById("characterCount");
+const resultCard = document.getElementById("resultCard");
+
+let previousCharacter = null;
+let discoveryCount = 0;
+
+function getCharacterPool() {
+    const selectedAnime = animeSelect.value;
+
+    return characters.filter(character =>
+        selectedAnime === "all" ||
+        character.anime === selectedAnime
+    );
+}
+
+function updateCharacterCount() {
+    const pool = getCharacterPool();
+
+    characterCount.innerHTML =
+        'Available characters: <span>' +
+        pool.length +
+        '</span>';
+}
+
+function generateCharacter() {
+
+    let pool = getCharacterPool();
+
+    if (pool.length === 0) {
+        alert("No characters are available in this universe yet.");
+        return;
+    }
+
+    // Avoid immediately repeating the previous character.
+    if (pool.length > 1 && previousCharacter) {
+        const newPool = pool.filter(character =>
+            character.name !== previousCharacter
+        );
+
+        if (newPool.length > 0) {
+            pool = newPool;
+        }
+    }
+
+    const randomIndex = Math.floor(Math.random() * pool.length);
+    const random = pool[randomIndex];
+
+    previousCharacter = random.name;
+    discoveryCount++;
+
+    document.getElementById("characterName").textContent =
+        random.name;
+
+    document.getElementById("animeName").textContent =
+        random.anime;
+
+    document.getElementById("description").textContent =
+        random.description;
+
+    document.getElementById("special").textContent =
+        random.special;
+
+    document.getElementById("resultNumber").textContent =
+        "DISCOVERY #" + discoveryCount;
+
+    const abilityList = document.getElementById("abilities");
+
+    abilityList.innerHTML = "";
+
+    random.abilities.forEach(ability => {
+        const li = document.createElement("li");
+        li.textContent = ability;
+        abilityList.appendChild(li);
+    });
+
+    resultCard.style.display = "block";
+
+    resultCard.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+}
+
+animeSelect.addEventListener("change", function() {
+    previousCharacter = null;
+    updateCharacterCount();
+});
+
+document.getElementById("generateButton")
+    .addEventListener("click", generateCharacter);
+
+document.getElementById("generateAgain")
+    .addEventListener("click", generateCharacter);
+
+document.getElementById("resetGenerator")
+    .addEventListener("click", function() {
+
+        animeSelect.focus();
+
+        animeSelect.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
+    });
+
+updateCharacterCount();
+</script>
+
+</body>
+</html>
+```

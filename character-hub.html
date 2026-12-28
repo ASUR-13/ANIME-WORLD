@@ -1,0 +1,918 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore the Character Universe of ANIME WORLD. Discover legendary anime characters, their abilities, and power rankings.">
+<meta name="theme-color" content="#090909">
+<title>Character Universe | ANIME WORLD</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --red: #e50925;
+    --red-dark: #a00018;
+    --black: #080808;
+    --panel: #111;
+    --panel-light: #171717;
+    --white: #f5f5f5;
+    --muted: #999;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.navbar {
+    width: 100%;
+    min-height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,8,8,.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(14px);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #bbb;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    transition: .25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--red);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: white;
+    font-size: 25px;
+    width: 42px;
+    height: 40px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 590px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    background:
+        linear-gradient(90deg, #080808 5%, rgba(8,8,8,.88) 38%, rgba(8,8,8,.2) 100%),
+        linear-gradient(0deg, #080808 0%, transparent 35%),
+        url("images/madara.jpg") center 25% / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(38px, 6vw, 76px);
+    line-height: 1.12;
+    font-weight: 900;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--red);
+    display: block;
+}
+
+.hero p {
+    color: #c2c2c2;
+    line-height: 1.8;
+    font-size: 15px;
+    max-width: 540px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .25s;
+}
+
+.btn-primary {
+    background: var(--red);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #ff1838;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(229,9,37,.25);
+}
+
+.btn-outline {
+    border: 1px solid rgba(255,255,255,.35);
+    color: white;
+}
+
+.btn-outline:hover {
+    border-color: var(--red);
+    color: var(--red);
+    transform: translateY(-3px);
+}
+
+.section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    margin-bottom: 38px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(25px, 4vw, 37px);
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.character-card {
+    position: relative;
+    min-height: 390px;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-end;
+    transition: .3s;
+}
+
+.character-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--red);
+    box-shadow: 0 12px 35px rgba(229,9,37,.12);
+}
+
+.character-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform .5s;
+}
+
+.character-card:hover img {
+    transform: scale(1.06);
+}
+
+.character-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,.98), rgba(0,0,0,.12) 75%);
+}
+
+.character-info {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 25px;
+}
+
+.character-tag {
+    display: inline-block;
+    color: white;
+    background: var(--red);
+    padding: 6px 10px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-bottom: 12px;
+}
+
+.character-info h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.character-info p {
+    color: #ccc;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 17px;
+}
+
+.card-link {
+    display: inline-flex;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 5px;
+}
+
+.card-link:hover {
+    color: var(--red);
+}
+
+.stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #111;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 35px 8%;
+    gap: 20px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-item h3 {
+    color: var(--red);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.stat-item p {
+    color: #aaa;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    background: linear-gradient(145deg, #171717, #0d0d0d);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 30px;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    border-color: var(--red);
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: rgba(229,9,37,.13);
+    color: var(--red);
+    border-radius: 8px;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.feature-card a {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.universe-section {
+    background: #101010;
+}
+
+.universe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.universe-item {
+    min-height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px;
+    background: #171717;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    transition: .25s;
+}
+
+.universe-item:hover {
+    border-color: var(--red);
+    background: #1d1012;
+    transform: translateY(-3px);
+}
+
+.universe-item h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+}
+
+.universe-item span {
+    color: var(--red);
+    font-size: 20px;
+}
+
+.final-banner {
+    margin: 80px 8%;
+    padding: 65px 35px;
+    text-align: center;
+    border: 1px solid rgba(229,9,37,.35);
+    border-radius: 10px;
+    background:
+        linear-gradient(rgba(0,0,0,.83), rgba(0,0,0,.9)),
+        url("images/madara.jpg") center 35% / cover no-repeat;
+}
+
+.final-banner h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 4vw, 39px);
+    margin-bottom: 15px;
+}
+
+.final-banner p {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 auto 25px;
+    max-width: 600px;
+}
+
+.footer {
+    padding: 35px 8%;
+    background: #050505;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer p {
+    color: #777;
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #999;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.footer-links a:hover {
+    color: var(--red);
+}
+
+@media (max-width: 950px) {
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .character-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 0 5%;
+        min-height: 68px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 20px 6%;
+        background: #0b0b0b;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 19px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 540px;
+        padding: 70px 7%;
+        background-position: 62% center;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .character-grid {
+        gap: 14px;
+    }
+
+    .character-card {
+        min-height: 320px;
+    }
+
+    .character-info {
+        padding: 17px;
+    }
+
+    .character-info h3 {
+        font-size: 16px;
+    }
+
+    .character-info p {
+        font-size: 11px;
+    }
+
+    .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 30px 6%;
+    }
+
+    .feature-grid,
+    .universe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .final-banner {
+        margin: 55px 6%;
+        padding: 50px 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .character-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .character-card {
+        min-height: 390px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">ANIME<span>WORLD</span></a>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="library.html">Anime Library</a>
+        <a href="character-hub.html" class="active">Characters</a>
+        <a href="rankings.html">Rankings</a>
+        <a href="battle.html">Battle Arena</a>
+        <a href="generator.html">Generator</a>
+        <a href="personality.html">Personality Test</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">THE ULTIMATE CHARACTER DATABASE</div>
+        <h1>CHARACTER <span>UNIVERSE</span></h1>
+        <p>
+            Enter the world of legendary anime characters. Explore their
+            abilities, discover their stories, compare their powers and
+            find out what makes every fighter unique.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="characters.html" class="btn btn-primary">Explore Characters</a>
+            <a href="rankings.html" class="btn btn-outline">View Power Rankings</a>
+        </div>
+    </div>
+</section>
+
+<section class="stats-strip">
+    <div class="stat-item">
+        <h3>06+</h3>
+        <p>Anime Universes</p>
+    </div>
+    <div class="stat-item">
+        <h3>100+</h3>
+        <p>Characters to Explore</p>
+    </div>
+    <div class="stat-item">
+        <h3>07</h3>
+        <p>Power Categories</p>
+    </div>
+    <div class="stat-item">
+        <h3>∞</h3>
+        <p>Anime Battles</p>
+    </div>
+</section>
+
+<section class="section" id="featured">
+    <div class="section-heading">
+        <div class="eyebrow">LEGENDS NEVER DIE</div>
+        <h2>FEATURED CHARACTERS</h2>
+        <p>
+            Meet some of the most iconic characters across the anime
+            multiverse. Select a character to explore their profile.
+        </p>
+    </div>
+
+    <div class="character-grid">
+
+        <article class="character-card">
+            <img src="images/madara.jpg" alt="Madara Uchiha" loading="lazy">
+            <div class="character-info">
+                <span class="character-tag">Naruto</span>
+                <h3>Madara Uchiha</h3>
+                <p>The legendary Uchiha whose ambition reshaped the shinobi world.</p>
+                <a class="card-link" href="characters.html?profile=Madara%20Uchiha">Explore Profile →</a>
+            </div>
+        </article>
+
+        <article class="character-card">
+            <img src="images/naruto.jpg" alt="Naruto Uzumaki" loading="lazy">
+            <div class="character-info">
+                <span class="character-tag">Naruto</span>
+                <h3>Naruto Uzumaki</h3>
+                <p>The determined ninja who never gave up on his dream of becoming Hokage.</p>
+                <a class="card-link" href="characters.html?profile=Naruto%20Uzumaki">Explore Profile →</a>
+            </div>
+        </article>
+
+        <article class="character-card">
+            <img src="images/gojo.jpg" alt="Gojo Satoru" loading="lazy">
+            <div class="character-info">
+                <span class="character-tag">Jujutsu Kaisen</span>
+                <h3>Gojo Satoru</h3>
+                <p>The modern era's most powerful sorcerer, known for Limitless and Six Eyes.</p>
+                <a class="card-link" href="characters.html?profile=Gojo%20Satoru">Explore Profile →</a>
+            </div>
+        </article>
+
+        <article class="character-card">
+            <img src="images/ichigo.jpg" alt="Ichigo Kurosaki" loading="lazy">
+            <div class="character-info">
+                <span class="character-tag">Bleach</span>
+                <h3>Ichigo Kurosaki</h3>
+                <p>A substitute Soul Reaper carrying powers from multiple origins.</p>
+                <a class="card-link" href="characters.html?profile=Ichigo%20Kurosaki">Explore Profile →</a>
+            </div>
+        </article>
+
+        <article class="character-card">
+            <img src="images/luffy.jpg" alt="Monkey D. Luffy" loading="lazy">
+            <div class="character-info">
+                <span class="character-tag">One Piece</span>
+                <h3>Monkey D. Luffy</h3>
+                <p>The free-spirited captain chasing the ultimate treasure: One Piece.</p>
+                <a class="card-link" href="characters.html?profile=Monkey%20D.%20Luffy">Explore Profile →</a>
+            </div>
+        </article>
+
+        <article class="character-card">
+            <img src="images/eren.jpg" alt="Eren Yeager" loading="lazy">
+            <div class="character-info">
+                <span class="character-tag">Attack on Titan</span>
+                <h3>Eren Yeager</h3>
+                <p>A complex character whose pursuit of freedom changed his world.</p>
+                <a class="card-link" href="characters.html?profile=Eren%20Yeager">Explore Profile →</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <div class="eyebrow">EXPLORE THE EXPERIENCE</div>
+        <h2>ENTER THE ANIME WORLD</h2>
+        <p>
+            More than just character profiles. Discover rankings,
+            matchups and interactive anime experiences.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+            <div class="feature-icon">⚔</div>
+            <h3>POWER RANKINGS</h3>
+            <p>
+                Explore character rankings with detailed explanations,
+                abilities, feats and balanced comparisons.
+            </p>
+            <a href="rankings.html">Explore Rankings →</a>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🔥</div>
+            <h3>BATTLE ARENA</h3>
+            <p>
+                Compare two characters across different combat categories
+                and explore their strengths and weaknesses.
+            </p>
+            <a href="battle.html">Enter Battle Arena →</a>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🎲</div>
+            <h3>RANDOM GENERATOR</h3>
+            <p>
+                Discover a random anime character and let the multiverse
+                surprise you.
+            </p>
+            <a href="generator.html">Try Generator →</a>
+        </article>
+
+    </div>
+</section>
+
+<section class="section universe-section">
+    <div class="section-heading">
+        <div class="eyebrow">CHOOSE YOUR WORLD</div>
+        <h2>EXPLORE ANIME UNIVERSES</h2>
+        <p>
+            Jump into your favourite anime universe and discover its
+            characters, stories and legendary moments.
+        </p>
+    </div>
+
+    <div class="universe-grid">
+        <a href="anime-details.html" class="universe-item">
+            <h3>NARUTO</h3>
+            <span>↗</span>
+        </a>
+
+        <a href="onepiece-details.html" class="universe-item">
+            <h3>ONE PIECE</h3>
+            <span>↗</span>
+        </a>
+
+        <a href="jjk-details.html" class="universe-item">
+            <h3>JUJUTSU KAISEN</h3>
+            <span>↗</span>
+        </a>
+
+        <a href="bleach-details.html" class="universe-item">
+            <h3>BLEACH</h3>
+            <span>↗</span>
+        </a>
+
+        <a href="demonslayer-details.html" class="universe-item">
+            <h3>DEMON SLAYER</h3>
+            <span>↗</span>
+        </a>
+
+        <a href="aot-details.html" class="universe-item">
+            <h3>ATTACK ON TITAN</h3>
+            <span>↗</span>
+        </a>
+    </div>
+</section>
+
+<section class="final-banner">
+    <div class="eyebrow">YOUR JOURNEY STARTS HERE</div>
+    <h2>WHO IS YOUR FAVOURITE?</h2>
+    <p>
+        Explore the character database, discover powerful fighters
+        and decide who deserves the top spot in the anime multiverse.
+    </p>
+    <a href="characters.html" class="btn btn-primary">Explore Full Database</a>
+</section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 ANIME WORLD. All Rights Reserved.</p>
+
+    <div class="footer-links">
+        <a href="index.html">HOME</a>
+        <a href="library.html">LIBRARY</a>
+        <a href="characters.html">CHARACTERS</a>
+        <a href="community.html">COMMUNITY</a>
+    </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+    navLinks.classList.remove("show");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+    menuToggle.textContent = "☰";
+}
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("show");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeMenu();
+        menuToggle.focus();
+    }
+});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) {
+        closeMenu();
+    }
+});
+</script>
+
+</body>
+</html>
+```

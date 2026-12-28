@@ -1,0 +1,453 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demon Slayer | ANIME WORLD</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.details-page {
+    padding:35px;
+    min-height:100vh;
+}
+
+.back-link {
+    display:inline-block;
+    color:#ed1727;
+    text-decoration:none;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.details-hero {
+    min-height:390px;
+    display:flex;
+    align-items:center;
+    padding:45px;
+    border:1px solid #392020;
+    border-radius:14px;
+    overflow:hidden;
+    background:
+        linear-gradient(90deg,#080808 5%,rgba(8,8,8,.88) 45%,rgba(8,8,8,.2)),
+        url("images/misty-forest.jpg") center/cover;
+}
+
+.details-content {
+    max-width:620px;
+}
+
+.details-tag {
+    color:#ed1727;
+    letter-spacing:4px;
+    font-weight:bold;
+}
+
+.details-content h1 {
+    font-family:Orbitron,sans-serif;
+    font-size:clamp(38px,6vw,68px);
+    margin:15px 0;
+    color:white;
+}
+
+.details-content p {
+    color:#ccc;
+    font-size:17px;
+    line-height:1.7;
+}
+
+.details-meta {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:22px 0;
+}
+
+.details-meta span {
+    background:#211414;
+    border:1px solid #542020;
+    padding:9px 15px;
+    border-radius:5px;
+    color:#eee;
+}
+
+.details-button {
+    display:inline-block;
+    background:#ed1727;
+    color:white;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:5px;
+    font-weight:bold;
+    margin:5px 8px 5px 0;
+    transition:.25s;
+}
+
+.details-button:hover {
+    background:#b90d1b;
+    transform:translateY(-2px);
+}
+
+.secondary-button {
+    background:#211414;
+    border:1px solid #8d202a;
+}
+
+.details-section {
+    margin-top:30px;
+    background:#111010;
+    border:1px solid #292020;
+    border-radius:12px;
+    padding:28px;
+}
+
+.details-section h2 {
+    font-family:Orbitron,sans-serif;
+    color:#ed1727;
+    margin-bottom:16px;
+    font-size:21px;
+}
+
+.details-section p {
+    color:#ccc;
+    line-height:1.8;
+}
+
+.details-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.detail-box {
+    background:#191515;
+    padding:18px;
+    border-radius:8px;
+    border:1px solid #302020;
+    color:#ccc;
+}
+
+.detail-box strong {
+    color:#ed1727;
+    display:block;
+    margin-bottom:8px;
+}
+
+.character-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:18px;
+}
+
+.character-card {
+    background:linear-gradient(145deg,#201414,#101010);
+    border:1px solid #402020;
+    border-radius:10px;
+    padding:22px;
+    transition:.25s;
+}
+
+.character-card:hover {
+    transform:translateY(-5px);
+    border-color:#ed1727;
+    box-shadow:0 8px 25px rgba(237,23,39,.12);
+}
+
+.character-symbol {
+    height:110px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#351010,#100b0b);
+    border:1px solid #492020;
+    border-radius:8px;
+    color:#ed1727;
+    font-family:Orbitron,sans-serif;
+    font-size:38px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.character-type {
+    color:#ed1727;
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:bold;
+}
+
+.character-card h3 {
+    color:#fff;
+    font-family:Orbitron,sans-serif;
+    font-size:16px;
+    margin:12px 0;
+}
+
+.character-card p {
+    color:#aaa;
+    line-height:1.7;
+    font-size:13px;
+    min-height:75px;
+}
+
+.character-link {
+    display:inline-block;
+    margin-top:15px;
+    color:#ed1727;
+    font-weight:bold;
+    text-decoration:none;
+    font-size:13px;
+}
+
+.character-link:hover,
+.explore-link:hover {
+    color:white;
+}
+
+.explore-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:15px;
+}
+
+.explore-card {
+    display:block;
+    background:#191515;
+    border:1px solid #392020;
+    border-radius:9px;
+    padding:20px;
+    text-decoration:none;
+    transition:.25s;
+}
+
+.explore-card:hover {
+    border-color:#ed1727;
+    transform:translateY(-4px);
+}
+
+.explore-card h3 {
+    color:#ed1727;
+    margin-bottom:10px;
+    font-size:15px;
+}
+
+.explore-card p {
+    color:#aaa;
+    font-size:14px;
+}
+
+@media(max-width:700px) {
+    .details-page {
+        padding:18px;
+    }
+
+    .details-hero {
+        padding:25px;
+        min-height:350px;
+    }
+
+    .details-section {
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">ANIME<span>WORLD</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html" class="active">Anime Library</a>
+        <a href="character-hub.html">Character Universe</a>
+        <a href="characters.html">Character Database</a>
+        <a href="battle.html">Battle Arena</a>
+        <a href="rankings.html">Power Rankings</a>
+        <a href="index.html#quiz">Anime Quiz</a>
+        <a href="index.html#personality">Personality Test</a>
+        <a href="index.html#generator">Random Generator</a>
+        <a href="index.html#community">Community</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+<div class="details-page">
+
+<a href="library.html" class="back-link">
+    ← BACK TO ANIME LIBRARY
+</a>
+
+<section class="details-hero">
+    <div class="details-content">
+
+        <div class="details-tag">ANIME PROFILE</div>
+
+        <h1>DEMON SLAYER</h1>
+
+        <p>
+            Step into a world of demon hunters, powerful sword techniques
+            and courage. Follow Tanjiro Kamado as he fights to protect
+            humanity and find a way to help his sister.
+        </p>
+
+        <div class="details-meta">
+            <span>Action</span>
+            <span>Adventure</span>
+            <span>Fantasy</span>
+            <span>Drama</span>
+        </div>
+
+        <a href="characters.html?anime=Demon%20Slayer"
+           class="details-button">
+            EXPLORE CHARACTERS
+        </a>
+
+        <a href="battle.html"
+           class="details-button secondary-button">
+            ENTER BATTLE ARENA
+        </a>
+
+    </div>
+</section>
+
+<section class="details-section">
+    <h2>ABOUT THE ANIME</h2>
+
+    <p>
+        Demon Slayer follows Tanjiro Kamado, whose life changes after
+        a demon attack leaves his family devastated and his sister
+        Nezuko transformed into a demon. Tanjiro joins the Demon Slayer
+        Corps and begins a journey to protect others and find a cure
+        for his sister.
+    </p>
+</section>
+
+<section class="details-section">
+    <h2>ANIME INFORMATION</h2>
+
+    <div class="details-grid">
+
+        <div class="detail-box">
+            <strong>UNIVERSE</strong>
+            Demon Slayer
+        </div>
+
+        <div class="detail-box">
+            <strong>GENRES</strong>
+            Action, Adventure, Fantasy
+        </div>
+
+        <div class="detail-box">
+            <strong>MAIN CHARACTER</strong>
+            Tanjiro Kamado
+        </div>
+
+        <div class="detail-box">
+            <strong>THEMES</strong>
+            Family, Courage, Determination
+        </div>
+
+    </div>
+</section>
+
+<section class="details-section">
+    <h2>FEATURED CHARACTERS</h2>
+
+    <p style="margin-bottom:22px;">
+        Discover important characters from the Demon Slayer universe
+        and explore their database profiles.
+    </p>
+
+    <div class="character-grid">
+
+        <div class="character-card">
+
+            <div class="character-symbol">TK</div>
+
+            <div class="character-type">DEMON SLAYER</div>
+
+            <h3>TANJIRO KAMADO</h3>
+
+            <p>
+                A determined Demon Slayer who uses Water Breathing
+                and develops the Hinokami Kagura fighting style.
+                Known for his compassion and strong resolve.
+            </p>
+
+            <a class="character-link"
+               href="characters.html?search=Tanjiro%20Kamado&anime=Demon%20Slayer">
+                VIEW CHARACTER →
+            </a>
+
+        </div>
+
+        <div class="character-card">
+
+            <div class="character-symbol">YT</div>
+
+            <div class="character-type">LEGENDARY SWORDSMAN</div>
+
+            <h3>YORIICHI TSUGIKUNI</h3>
+
+            <p>
+                The legendary swordsman associated with the origin
+                of Sun Breathing. His extraordinary abilities left
+                a lasting mark on Demon Slayer history.
+            </p>
+
+            <a class="character-link"
+               href="characters.html?search=Yoriichi%20Tsugikuni&anime=Demon%20Slayer">
+                VIEW CHARACTER →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="details-section">
+    <h2>WHY WATCH DEMON SLAYER?</h2>
+
+    <p>
+        Experience beautifully imagined environments, creative sword
+        techniques, emotional storytelling and the determination of
+        characters who fight to protect the people they love.
+    </p>
+</section>
+
+<section class="details-section">
+    <h2>EXPLORE MORE</h2>
+
+    <div class="explore-grid">
+
+        <a href="character-hub.html" class="explore-card">
+            <h3>CHARACTER UNIVERSE</h3>
+            <p>Explore characters, rankings and battles.</p>
+        </a>
+
+        <a href="characters.html?anime=Demon%20Slayer" class="explore-card">
+            <h3>CHARACTER DATABASE</h3>
+            <p>Explore Demon Slayer character profiles and abilities.</p>
+        </a>
+
+        <a href="rankings.html" class="explore-card">
+            <h3>POWER RANKINGS</h3>
+            <p>Discover character rankings and detailed analysis.</p>
+        </a>
+
+        <a href="battle.html" class="explore-card">
+            <h3>BATTLE ARENA</h3>
+            <p>Compare characters through battle statistics.</p>
+        </a>
+
+    </div>
+</section>
+
+</div>
+</main>
+
+</body>
+</html>
+```

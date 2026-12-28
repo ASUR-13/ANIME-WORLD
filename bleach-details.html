@@ -1,0 +1,429 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bleach | ANIME WORLD</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.details-page {
+    padding:35px;
+    min-height:100vh;
+}
+
+.back-link {
+    display:inline-block;
+    color:#ed1727;
+    text-decoration:none;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.details-hero {
+    min-height:390px;
+    border:1px solid #641414;
+    border-radius:15px;
+    background:
+        linear-gradient(90deg,#080808 5%,rgba(0,0,0,.85) 45%,rgba(0,0,0,.2)),
+        url("images/moonlit-swordsman.jpg") center/cover;
+    display:flex;
+    align-items:center;
+    padding:45px;
+    overflow:hidden;
+}
+
+.details-hero-content {
+    max-width:650px;
+}
+
+.details-tag {
+    color:#ed1727;
+    letter-spacing:4px;
+    font-weight:bold;
+}
+
+.details-hero h1 {
+    color:#fff;
+    font-family:Orbitron,sans-serif;
+    font-size:clamp(38px,6vw,68px);
+    margin:15px 0;
+}
+
+.details-hero p {
+    color:#ddd;
+    line-height:1.8;
+    font-size:16px;
+}
+
+.details-meta {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:22px 0;
+}
+
+.details-meta span {
+    background:#211414;
+    border:1px solid #542020;
+    padding:9px 15px;
+    border-radius:5px;
+    color:#eee;
+}
+
+.details-button {
+    display:inline-block;
+    background:#ed1727;
+    color:white;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:5px;
+    font-weight:bold;
+    margin:5px 8px 5px 0;
+    transition:.25s;
+}
+
+.details-button:hover {
+    background:#b90d1b;
+    transform:translateY(-2px);
+}
+
+.secondary-button {
+    background:#211414;
+    border:1px solid #8d202a;
+}
+
+.details-section {
+    margin-top:30px;
+    background:#111010;
+    border:1px solid #292020;
+    border-radius:12px;
+    padding:28px;
+}
+
+.details-section h2 {
+    font-family:Orbitron,sans-serif;
+    color:#ed1727;
+    margin-bottom:16px;
+    font-size:21px;
+}
+
+.details-section p {
+    color:#ccc;
+    line-height:1.8;
+}
+
+.details-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.detail-box {
+    background:#191515;
+    padding:18px;
+    border-radius:8px;
+    border:1px solid #302020;
+    color:#ccc;
+}
+
+.detail-box strong {
+    color:#ed1727;
+    display:block;
+    margin-bottom:8px;
+}
+
+.character-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:18px;
+}
+
+.character-card {
+    background:linear-gradient(145deg,#201414,#101010);
+    border:1px solid #402020;
+    border-radius:10px;
+    padding:22px;
+    transition:.25s;
+}
+
+.character-card:hover {
+    transform:translateY(-5px);
+    border-color:#ed1727;
+    box-shadow:0 8px 25px rgba(237,23,39,.12);
+}
+
+.character-symbol {
+    height:110px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#260707,#090909);
+    border:1px solid #402020;
+    border-radius:8px;
+    color:#ed1727;
+    font-family:Orbitron,sans-serif;
+    font-size:36px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.character-type {
+    color:#ed1727;
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:bold;
+}
+
+.character-card h3 {
+    color:#fff;
+    font-family:Orbitron,sans-serif;
+    font-size:17px;
+    margin:12px 0;
+}
+
+.character-card p {
+    color:#aaa;
+    font-size:13px;
+    line-height:1.7;
+    min-height:65px;
+}
+
+.character-link {
+    display:inline-block;
+    color:#ed1727;
+    text-decoration:none;
+    font-weight:bold;
+    margin-top:12px;
+    font-size:13px;
+}
+
+.character-link:hover {
+    color:white;
+}
+
+.explore-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:15px;
+}
+
+.explore-card {
+    display:block;
+    background:#191515;
+    border:1px solid #392020;
+    border-radius:9px;
+    padding:20px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.explore-card:hover {
+    border-color:#ed1727;
+    transform:translateY(-4px);
+}
+
+.explore-card h3 {
+    color:#ed1727;
+    margin-bottom:10px;
+    font-size:15px;
+}
+
+.explore-card p {
+    color:#aaa;
+    font-size:14px;
+}
+
+@media(max-width:700px) {
+    .details-page {
+        padding:18px;
+    }
+
+    .details-hero {
+        padding:25px;
+        min-height:350px;
+    }
+
+    .details-section {
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">ANIME<span>WORLD</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html" class="active">Anime Library</a>
+        <a href="character-hub.html">Character Universe</a>
+        <a href="characters.html">Character Database</a>
+        <a href="battle.html">Battle Arena</a>
+        <a href="rankings.html">Power Rankings</a>
+        <a href="index.html#quiz">Anime Quiz</a>
+        <a href="index.html#personality">Personality Test</a>
+        <a href="index.html#generator">Random Generator</a>
+        <a href="index.html#community">Community</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+<div class="details-page">
+
+<a href="library.html" class="back-link">← BACK TO ANIME LIBRARY</a>
+
+<section class="details-hero">
+    <div class="details-hero-content">
+        <div class="details-tag">ANIME PROFILE</div>
+
+        <h1>BLEACH</h1>
+
+        <p>
+            Enter the world of Soul Reapers, Hollows and powerful Zanpakuto.
+            Follow Ichigo Kurosaki's journey as he protects the living world
+            and faces dangerous enemies.
+        </p>
+
+        <div class="details-meta">
+            <span>Action</span>
+            <span>Adventure</span>
+            <span>Supernatural</span>
+            <span>Fantasy</span>
+        </div>
+
+        <a href="characters.html?anime=Bleach"
+           class="details-button">
+            EXPLORE CHARACTERS
+        </a>
+
+        <a href="battle.html"
+           class="details-button secondary-button">
+            ENTER BATTLE ARENA
+        </a>
+    </div>
+</section>
+
+<section class="details-section">
+    <h2>ABOUT THE ANIME</h2>
+    <p>
+        Bleach follows Ichigo Kurosaki, a teenager who gains the
+        powers of a Soul Reaper. His journey takes him into the
+        world of spirits, Hollows and Soul Society, where he
+        encounters powerful allies and dangerous opponents.
+    </p>
+</section>
+
+<section class="details-section">
+    <h2>ANIME INFORMATION</h2>
+
+    <div class="details-grid">
+        <div class="detail-box">
+            <strong>UNIVERSE</strong>
+            Bleach
+        </div>
+
+        <div class="detail-box">
+            <strong>GENRES</strong>
+            Action, Adventure, Supernatural
+        </div>
+
+        <div class="detail-box">
+            <strong>MAIN CHARACTER</strong>
+            Ichigo Kurosaki
+        </div>
+
+        <div class="detail-box">
+            <strong>THEMES</strong>
+            Courage, Protection, Friendship
+        </div>
+    </div>
+</section>
+
+<section class="details-section">
+    <h2>FEATURED BLEACH CHARACTERS</h2>
+
+    <p style="margin-bottom:22px;">
+        Discover important characters from the Bleach universe.
+        Open their matching entries in the Character Database.
+    </p>
+
+    <div class="character-grid">
+
+        <div class="character-card">
+            <div class="character-symbol">IK</div>
+            <div class="character-type">SOUL REAPER</div>
+            <h3>ICHIGO KUROSAKI</h3>
+            <p>
+                A Substitute Soul Reaper with extraordinary
+                spiritual power and several unique abilities.
+            </p>
+            <a class="character-link"
+               href="characters.html?search=Ichigo%20Kurosaki&anime=Bleach">
+                VIEW CHARACTER →
+            </a>
+        </div>
+
+        <div class="character-card">
+            <div class="character-symbol">SA</div>
+            <div class="character-type">FORMER CAPTAIN</div>
+            <h3>SOSUKE AIZEN</h3>
+            <p>
+                An exceptionally intelligent and powerful former
+                Soul Reaper captain known for Kyoka Suigetsu.
+            </p>
+            <a class="character-link"
+               href="characters.html?search=Sosuke%20Aizen&anime=Bleach">
+                VIEW CHARACTER →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="details-section">
+    <h2>WHY WATCH BLEACH?</h2>
+    <p>
+        Discover a memorable supernatural world, creative
+        sword abilities, intense rivalries and characters
+        with unique motivations and fighting styles.
+    </p>
+</section>
+
+<section class="details-section">
+    <h2>EXPLORE MORE</h2>
+
+    <div class="explore-grid">
+
+        <a href="character-hub.html" class="explore-card">
+            <h3>CHARACTER UNIVERSE</h3>
+            <p>Explore characters, rankings and battles.</p>
+        </a>
+
+        <a href="characters.html?anime=Bleach" class="explore-card">
+            <h3>CHARACTER DATABASE</h3>
+            <p>Browse Bleach character profiles and abilities.</p>
+        </a>
+
+        <a href="rankings.html" class="explore-card">
+            <h3>POWER RANKINGS</h3>
+            <p>Explore character strength rankings and analysis.</p>
+        </a>
+
+        <a href="battle.html" class="explore-card">
+            <h3>BATTLE ARENA</h3>
+            <p>Compare characters from different anime universes.</p>
+        </a>
+
+    </div>
+</section>
+
+</div>
+</main>
+
+</body>
+</html>
+```
