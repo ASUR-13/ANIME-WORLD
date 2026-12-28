@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Quiz | ANIME WORLD</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.quiz-page{margin-left:245px;padding:35px;color:#eee;min-height:100vh}
+.quiz-header h1{font-family:Orbitron,sans-serif;color:#ff3030}
+.quiz-card{max-width:760px;background:#151515;border:1px solid #383838;border-radius:14px;padding:25px;margin-top:25px}
+.question{font-size:20px;font-weight:bold;margin:20px 0}
+.answer{display:block;background:#242424;padding:14px;margin:10px 0;border:1px solid #383838;border-radius:8px;cursor:pointer}
+.answer:has(input:checked){border-color:#ff3030;background:#32151a}
+.answer input{accent-color:#ff3030;margin-right:10px}
+.quiz-btn{background:#c91528;color:white;border:0;border-radius:6px;padding:12px 24px;cursor:pointer;margin-top:15px;font-weight:bold}
+#feedback{margin-top:15px;color:#ff7777}
+#progress{color:#aaa}
+@media(max-width:750px){.quiz-page{margin-left:0;padding:22px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<h2>ANIME WORLD</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="library.html">Anime Library</a>
+<a href="community.html">Community</a>
+<a href="quiz.html" class="active">Anime Quiz</a>
+</nav>
+</aside>
+
+<main class="quiz-page">
+<header class="quiz-header">
+<h1>ANIME QUIZ ARENA</h1>
+<p>Test your anime knowledge and earn your score!</p>
+</header>
+
+<section class="quiz-card" id="quizCard">
+<p id="progress"></p>
+<div id="questionArea"></div>
+<button class="quiz-btn" id="nextBtn">NEXT QUESTION</button>
+<p id="feedback"></p>
+</section>
+</main>
+
+<script>
+const questions=[
+{q:"Who was Naruto's first team leader?",a:["Kakashi","Jiraiya","Iruka","Yamato"],c:0},
+{q:"What is the name of Luffy's crew?",a:["Red Hair Pirates","Straw Hat Pirates","Heart Pirates","Whitebeard Pirates"],c:1},
+{q:"Who is Yuji Itadori's teacher?",a:["Nanami","Gojo","Geto","Todo"],c:1},
+{q:"What is Ichigo's Zanpakuto called?",a:["Zangetsu","Senbonzakura","Zabimaru","Kyoka Suigetsu"],c:0},
+{q:"Who is the Flame Hashira?",a:["Giyu","Sanemi","Rengoku","Tengen"],c:2},
+{q:"What is Eren's hometown?",a:["Shiganshina","Trost","Mitras","Liberio"],c:0},
+{q:"Who created the Shadow Clone Jutsu?",a:["Sasuke","Tobirama","Hashirama","Minato"],c:1},
+{q:"Which fruit did Luffy eat?",a:["Flame-Flame Fruit","Dark-Dark Fruit","Gum-Gum Fruit","Ice-Ice Fruit"],c:2}
+];
+
+let current=0,score=0,answered=false;
+const area=document.getElementById("questionArea");
+const next=document.getElementById("nextBtn");
+const feedback=document.getElementById("feedback");
+
+function showQuestion(){
+answered=false;
+feedback.textContent="";
+next.textContent="SUBMIT ANSWER";
+document.getElementById("progress").textContent="QUESTION "+(current+1)+" / "+questions.length;
+const item=questions[current];
+area.replaceChildren();
+const heading=document.createElement("div");
+heading.className="question";
+heading.textContent=item.q;
+area.appendChild(heading);
+item.a.forEach((answer,index)=>{
+const label=document.createElement("label");
+label.className="answer";
+const radio=document.createElement("input");
+radio.type="radio";radio.name="answer";radio.value=index;
+const span=document.createElement("span");
+span.textContent=answer;
+label.append(radio,span);area.appendChild(label);
+});
+}
+
+next.addEventListener("click",()=>{
+if(!answered){
+const selected=area.querySelector("input:checked");
+if(!selected){feedback.textContent="Choose an answer first!";return;}
+if(Number(selected.value)===questions[current].c){
+score++;feedback.textContent="Correct answer!";
+}else{
+feedback.textContent="Not quite! Correct answer: "+questions[current].a[questions[current].c];
+}
+answered=true;
+next.textContent=current===questions.length-1?"SEE MY RESULT":"CONTINUE";
+return;
+}
+current++;
+if(current<questions.length){showQuestion();return;}
+showResult();
+});
+
+function showResult(){
+document.getElementById("progress").textContent="QUIZ COMPLETED";
+area.replaceChildren();
+const heading=document.createElement("h2");
+heading.textContent="YOUR FINAL SCORE";
+const result=document.createElement("h1");
+result.style.color="#ff3030";
+result.textContent=score+" / "+questions.length;
+const message=document.createElement("p");
+message.textContent=score===8?"ANIME MASTER!":score>=5?"GREAT ANIME KNOWLEDGE!":score>=3?"GOOD TRY! KEEP LEARNING!":"TIME TO REWATCH SOME ANIME!";
+area.append(heading,result,message);
+feedback.textContent="";
+next.textContent="PLAY AGAIN";
+next.onclick=()=>{
+current=0;score=0;next.onclick=null;showQuestion();
+};
+next.replaceWith(next.cloneNode(true));
+}
+showQuestion();
+</script>
+</body>
+</html>

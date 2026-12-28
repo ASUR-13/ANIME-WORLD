@@ -1,0 +1,313 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Piece | ANIME WORLD</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.details-page { padding:35px; min-height:100vh; }
+
+.details-hero {
+    min-height:390px;
+    display:flex;
+    align-items:center;
+    padding:45px;
+    border:1px solid #392020;
+    border-radius:14px;
+    overflow:hidden;
+    background:
+      linear-gradient(90deg,#080808 5%,rgba(8,8,8,.85) 45%,rgba(8,8,8,.2)),
+      url("images/ocean-adventure.jpg") center/cover;
+}
+
+.details-content { max-width:620px; }
+.details-tag { color:#ed1727; letter-spacing:4px; font-weight:bold; }
+
+.details-content h1 {
+    font-family:Orbitron,sans-serif;
+    font-size:clamp(38px,6vw,68px);
+    margin:15px 0;
+}
+
+.details-content p { color:#ccc; font-size:17px; line-height:1.7; }
+
+.details-meta {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:22px 0;
+}
+
+.details-meta span {
+    background:#211414;
+    border:1px solid #542020;
+    padding:9px 15px;
+    border-radius:5px;
+    color:#eee;
+}
+
+.details-button {
+    display:inline-block;
+    background:#ed1727;
+    color:white;
+    text-decoration:none;
+    padding:13px 24px;
+    border-radius:5px;
+    font-weight:bold;
+    margin:5px 8px 5px 0;
+    transition:.25s;
+}
+
+.details-button:hover { background:#b90d1b; transform:translateY(-2px); }
+.secondary-button { background:#211414; border:1px solid #8d202a; }
+
+.details-section {
+    margin-top:35px;
+    background:#111010;
+    border:1px solid #292020;
+    border-radius:12px;
+    padding:28px;
+}
+
+.details-section h2 {
+    font-family:Orbitron,sans-serif;
+    color:#ed1727;
+    margin-bottom:16px;
+}
+
+.details-section p { color:#ccc; line-height:1.8; }
+
+.details-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.detail-box {
+    background:#191515;
+    padding:18px;
+    border-radius:8px;
+    border:1px solid #302020;
+}
+
+.detail-box strong { color:#ed1727; display:block; margin-bottom:8px; }
+
+.character-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:18px;
+}
+
+.character-card {
+    background:linear-gradient(145deg,#201414,#101010);
+    border:1px solid #402020;
+    border-radius:10px;
+    padding:22px;
+    transition:.25s;
+}
+
+.character-card:hover {
+    transform:translateY(-5px);
+    border-color:#ed1727;
+    box-shadow:0 8px 25px rgba(237,23,39,.12);
+}
+
+.character-type {
+    color:#ed1727;
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:bold;
+}
+
+.character-card h3 {
+    color:#fff;
+    font-family:Orbitron,sans-serif;
+    font-size:17px;
+    margin:12px 0;
+}
+
+.character-card p {
+    font-size:13px;
+    color:#aaa;
+    line-height:1.6;
+    min-height:62px;
+}
+
+.character-link {
+    display:inline-block;
+    color:#ed1727;
+    text-decoration:none;
+    font-weight:bold;
+    margin-top:12px;
+    font-size:13px;
+}
+
+.character-link:hover { color:white; }
+
+.back-link {
+    display:inline-block;
+    color:#ed1727;
+    text-decoration:none;
+    margin-bottom:20px;
+}
+
+.roster-note { color:#999; font-size:13px; margin-top:18px; }
+
+@media(max-width:700px) {
+    .details-page { padding:18px; }
+    .details-hero { padding:25px; }
+}
+</style>
+</head>
+
+<body>
+<aside class="sidebar">
+    <div class="logo">ANIME<span>WORLD</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html" class="active">Anime Library</a>
+        <a href="character-hub.html">Character Universe</a>
+        <a href="characters.html">Character Database</a>
+        <a href="battle.html">Battle Arena</a>
+        <a href="rankings.html">Power Rankings</a>
+        <a href="index.html#quiz">Anime Quiz</a>
+        <a href="index.html#personality">Personality Test</a>
+        <a href="index.html#generator">Random Generator</a>
+        <a href="index.html#community">Community</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+<div class="details-page">
+
+<a href="library.html" class="back-link">← BACK TO ANIME LIBRARY</a>
+
+<section class="details-hero">
+    <div class="details-content">
+        <div class="details-tag">ANIME PROFILE</div>
+        <h1>ONE PIECE</h1>
+        <p>
+            Set sail across a vast ocean with Monkey D. Luffy and
+            his crew as they chase their dreams, discover hidden
+            mysteries and search for the legendary One Piece.
+        </p>
+        <div class="details-meta">
+            <span>Action</span>
+            <span>Adventure</span>
+            <span>Fantasy</span>
+            <span>Pirates</span>
+        </div>
+        <a href="characters.html" class="details-button">EXPLORE CHARACTERS</a>
+        <a href="battle.html" class="details-button secondary-button">ENTER BATTLE ARENA</a>
+    </div>
+</section>
+
+<section class="details-section">
+    <h2>ABOUT THE ANIME</h2>
+    <p>
+        One Piece follows Monkey D. Luffy, a young pirate whose
+        dream is to become the Pirate King. Along the way, he
+        gathers a loyal crew and travels through extraordinary
+        islands, facing powerful rivals and uncovering secrets
+        about the world.
+    </p>
+</section>
+
+<section class="details-section">
+    <h2>ANIME INFORMATION</h2>
+    <div class="details-grid">
+        <div class="detail-box"><strong>UNIVERSE</strong>One Piece</div>
+        <div class="detail-box"><strong>GENRES</strong>Action, Adventure, Fantasy</div>
+        <div class="detail-box"><strong>MAIN CHARACTER</strong>Monkey D. Luffy</div>
+        <div class="detail-box"><strong>THEMES</strong>Freedom, Friendship, Dreams</div>
+    </div>
+</section>
+
+<section class="details-section">
+    <h2>FEATURED ONE PIECE CHARACTERS</h2>
+    <p style="margin-bottom:22px;">
+        Meet memorable members of the One Piece world.
+        Select a character to open their matching database result.
+    </p>
+
+    <div class="character-grid">
+
+        <div class="character-card">
+            <div class="character-type">CAPTAIN / PROTAGONIST</div>
+            <h3>MONKEY D. LUFFY</h3>
+            <p>The adventurous captain of the Straw Hat Pirates who dreams of becoming Pirate King.</p>
+            <a href="characters.html?search=Monkey%20D.%20Luffy&anime=One%20Piece"
+               class="character-link">VIEW CHARACTER →</a>
+        </div>
+
+        <div class="character-card">
+            <div class="character-type">SWORDSMAN</div>
+            <h3>RORONOA ZORO</h3>
+            <p>A powerful swordsman determined to become the world's greatest.</p>
+            <a href="characters.html?search=Roronoa%20Zoro&anime=One%20Piece"
+               class="character-link">VIEW CHARACTER →</a>
+        </div>
+
+        <div class="character-card">
+            <div class="character-type">NAVIGATOR</div>
+            <h3>NAMI</h3>
+            <p>The Straw Hats' navigator, known for her intelligence and navigation skills.</p>
+            <a href="characters.html?search=Nami&anime=One%20Piece"
+               class="character-link">VIEW CHARACTER →</a>
+        </div>
+
+        <div class="character-card">
+            <div class="character-type">COOK</div>
+            <h3>SANJI</h3>
+            <p>A skilled fighter and cook who follows his dream of finding the All Blue.</p>
+            <a href="characters.html?search=Sanji&anime=One%20Piece"
+               class="character-link">VIEW CHARACTER →</a>
+        </div>
+
+    </div>
+
+    <p class="roster-note">
+        All four characters link directly to their matching
+        Character Database entries.
+    </p>
+</section>
+
+<section class="details-section">
+    <h2>WHY WATCH ONE PIECE?</h2>
+    <p>
+        Explore a huge imaginative world filled with memorable
+        characters, exciting adventures, emotional moments and
+        mysteries waiting to be discovered.
+    </p>
+</section>
+
+<section class="details-section">
+    <h2>EXPLORE MORE</h2>
+    <div class="details-grid">
+        <div class="detail-box">
+            <strong>CHARACTER DATABASE</strong>
+            Browse characters and discover their profiles.
+            <p><a href="characters.html" class="character-link">EXPLORE DATABASE →</a></p>
+        </div>
+        <div class="detail-box">
+            <strong>POWER RANKINGS</strong>
+            Explore character strength rankings and analysis.
+            <p><a href="rankings.html" class="character-link">VIEW RANKINGS →</a></p>
+        </div>
+        <div class="detail-box">
+            <strong>BATTLE ARENA</strong>
+            Compare characters from different anime universes.
+            <p><a href="battle.html" class="character-link">START COMPARISON →</a></p>
+        </div>
+    </div>
+</section>
+
+</div>
+</main>
+</body>
+</html>
+```

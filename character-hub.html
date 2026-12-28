@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Universe | ANIME WORLD</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --red:#e50927;
+ --red2:#ff304c;
+ --black:#080808;
+ --panel:#111114;
+ --muted:#92929b;
+ --white:#f5f5f7;
+ --line:rgba(255,255,255,.09);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--black);
+ color:var(--white);
+ font-family:'Inter',sans-serif;
+ overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+
+button{font-family:inherit}
+
+.background-glow{
+ position:fixed;
+ width:500px;
+ height:500px;
+ background:rgba(229,9,39,.09);
+ filter:blur(140px);
+ border-radius:50%;
+ z-index:-1;
+ pointer-events:none;
+}
+
+.glow-one{top:100px;left:-200px}
+.glow-two{right:-250px;top:700px}
+
+/* NAVIGATION */
+
+.navbar{
+ height:78px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ background:rgba(8,8,8,.92);
+ position:sticky;
+ top:0;
+ z-index:100;
+ backdrop-filter:blur(18px);
+}
+
+.logo{
+ font-family:'Orbitron',sans-serif;
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.logo span{color:var(--red)}
+
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:27px;
+}
+
+.nav-links a{
+ font-size:12px;
+ font-weight:700;
+ color:#aaa;
+ transition:.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{color:var(--red2)}
+
+.nav-home{
+ border:1px solid rgba(229,9,39,.55);
+ padding:10px 17px;
+ border-radius:5px;
+ color:white!important;
+}
+
+.menu-btn{
+ display:none;
+ background:none;
+ color:white;
+ border:0;
+ font-size:25px;
+ cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+ min-height:440px;
+ padding:95px 8% 75px;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,#080808 5%,rgba(8,8,8,.93) 40%,rgba(8,8,8,.25) 100%),
+ linear-gradient(0deg,#080808,transparent 60%),
+ url('images/madara.png') no-repeat 82% 25%/auto 125%;
+ border-bottom:1px solid var(--line);
+}
+
+.hero-content{max-width:650px;position:relative;z-index:2}
+
+.eyebrow{
+ color:var(--red2);
+ font-family:'Orbitron',sans-serif;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:4px;
+ margin-bottom:20px;
+}
+
+.hero h1{
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(36px,6vw,68px);
+ line-height:1.12;
+ font-weight:900;
+ margin-bottom:20px;
+}
+
+.hero h1 span{
+ color:var(--red);
+ text-shadow:0 0 30px rgba(229,9,39,.25);
+}
+
+.hero p{
+ max-width:520px;
+ color:#aaa;
+ font-size:14px;
+ line-height:1.9;
+ margin-bottom:30px;
+}
+
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+
+.btn{
+ padding:14px 23px;
+ border-radius:4px;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ transition:.25s;
+ cursor:pointer;
+}
+
+.btn-primary{
+ background:var(--red);
+ color:white;
+ border:1px solid var(--red);
+}
+
+.btn-primary:hover{
+ background:#bd001c;
+ transform:translateY(-3px);
+ box-shadow:0 8px 25px rgba(229,9,39,.25);
+}
+
+.btn-outline{
+ border:1px solid rgba(255,255,255,.25);
+ color:white;
+}
+
+.btn-outline:hover{
+ border-color:var(--red);
+ color:var(--red2);
+}
+
+/* SECTION */
+
+.section{
+ padding:75px 8%;
+}
+
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:20px;
+ margin-bottom:30px;
+}
+
+.section-kicker{
+ font-family:'Orbitron',sans-serif;
+ color:var(--red);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:3px;
+ margin-bottom:10px;
+}
+
+.section-heading h2{
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(21px,3vw,30px);
+}
+
+.section-heading p{
+ color:var(--muted);
+ font-size:12px;
+ margin-top:10px;
+ line-height:1.7;
+}
+
+/* FEATURED CHARACTERS */
+
+.character-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+
+.character{
+ min-height:370px;
+ position:relative;
+ overflow:hidden;
+ border:1px solid var(--line);
+ border-radius:7px;
+ background:#101013;
+ cursor:pointer;
+ isolation:isolate;
+ transition:.35s;
+}
+
+.character:hover{
+ transform:translateY(-7px);
+ border-color:rgba(229,9,39,.75);
+ box-shadow:0 15px 40px rgba(0,0,0,.5);
+}
+
+.character img{
+ position:absolute;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center 20%;
+ inset:0;
+ z-index:-2;
+ transition:transform .55s;
+}
+
+.character:hover img{transform:scale(1.08)}
+
+.character::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ background:linear-gradient(0deg,#080808 2%,rgba(8,8,8,.8) 25%,transparent 85%);
+}
+
+.character-info{
+ position:absolute;
+ bottom:0;
+ left:0;
+ width:100%;
+ padding:25px;
+}
+
+.character-tag{
+ display:inline-block;
+ background:rgba(229,9,39,.15);
+ border:1px solid rgba(229,9,39,.5);
+ color:#ff6479;
+ padding:6px 10px;
+ border-radius:3px;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:1px;
+ margin-bottom:12px;
+}
+
+.character-info h3{
+ font-family:'Orbitron',sans-serif;
+ font-size:19px;
+ margin-bottom:7px;
+}
+
+.character-info p{
+ color:#aaa;
+ font-size:11px;
+ margin-bottom:17px;
+}
+
+.view-link{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1.5px;
+ color:white;
+ transition:.2s;
+}
+
+.view-link span{color:var(--red2);font-size:17px}
+
+.character:hover .view-link{color:var(--red2)}
+
+/* DATABASE STRIP */
+
+.database-strip{
+ margin:0 8% 40px;
+ padding:30px;
+ border:1px solid rgba(229,9,39,.3);
+ background:linear-gradient(110deg,rgba(229,9,39,.12),rgba(20,20,24,.9));
+ border-radius:7px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+
+.database-strip h3{
+ font-family:'Orbitron',sans-serif;
+ font-size:18px;
+ margin-bottom:8px;
+}
+
+.database-strip p{
+ color:#aaa;
+ font-size:12px;
+ line-height:1.7;
+}
+
+/* FEATURE LINKS */
+
+.feature-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+}
+
+.feature-card{
+ padding:27px;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:6px;
+ transition:.3s;
+ min-height:180px;
+}
+
+.feature-card:hover{
+ border-color:var(--red);
+ transform:translateY(-5px);
+ background:#171115;
+}
+
+.feature-icon{
+ font-size:27px;
+ margin-bottom:20px;
+}
+
+.feature-card h3{
+ font-family:'Orbitron',sans-serif;
+ font-size:14px;
+ margin-bottom:10px;
+}
+
+.feature-card p{
+ color:#999;
+ font-size:11px;
+ line-height:1.8;
+ margin-bottom:17px;
+}
+
+.feature-card a{
+ color:var(--red2);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+
+/* FOOTER */
+
+footer{
+ border-top:1px solid var(--line);
+ padding:30px 8%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ color:#777;
+ font-size:11px;
+}
+
+footer strong{
+ font-family:'Orbitron',sans-serif;
+ color:white;
+}
+
+footer span{color:var(--red)}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+ .nav-links{gap:15px}
+ .character-grid{grid-template-columns:repeat(2,1fr)}
+ .hero{background-position:65% 20%}
+}
+
+@media(max-width:650px){
+ .navbar{height:68px;padding:0 5%}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:68px;
+  left:0;
+  width:100%;
+  background:#0c0c0e;
+  padding:22px 6%;
+  flex-direction:column;
+  align-items:flex-start;
+  border-bottom:1px solid var(--line);
+ }
+ .nav-links.show{display:flex}
+ .hero{padding:75px 6% 65px;background-position:65% 20%;background-size:auto 110%}
+ .hero p{font-size:12px}
+ .section{padding:55px 6%}
+ .character-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .character{min-height:280px}
+ .character-info{padding:13px}
+ .character-info h3{font-size:13px}
+ .character-info p{font-size:9px}
+ .character-tag{font-size:8px}
+ .view-link{font-size:8px}
+ .feature-grid{grid-template-columns:1fr}
+ .database-strip{margin:0 6% 30px;padding:22px;flex-direction:column;align-items:flex-start}
+ .database-strip h3{font-size:15px}
+ .section-heading{align-items:flex-start;flex-direction:column}
+ footer{padding:25px 6%;flex-direction:column;align-items:flex-start}
+}
+
+@media(max-width:380px){
+ .character-grid{grid-template-columns:1fr}
+ .character{min-height:350px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<header class="navbar">
+ <a href="index.html" class="logo">ANIME <span>WORLD</span></a>
+
+ <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+
+ <nav class="nav-links" id="navLinks">
+  <a href="index.html">HOME</a>
+  <a href="library.html">ANIME LIBRARY</a>
+  <a href="characters.html" class="active">CHARACTERS</a>
+  <a href="rankings.html">RANKINGS</a>
+  <a href="battle.html">BATTLE ARENA</a>
+  <a href="index.html" class="nav-home">MAIN SITE ↗</a>
+ </nav>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">THE ULTIMATE CHARACTER DATABASE</div>
+
+  <h1>ENTER THE<br><span>CHARACTER</span><br>UNIVERSE</h1>
+
+  <p>
+   Explore legendary anime characters, discover their abilities,
+   uncover their stories and compare the strongest warriors
+   across the anime universe.
+  </p>
+
+  <div class="hero-actions">
+   <a href="characters.html" class="btn btn-primary">EXPLORE CHARACTERS ↗</a>
+   <a href="rankings.html" class="btn btn-outline">VIEW POWER RANKINGS</a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="featured">
+ <div class="section-heading">
+  <div>
+   <div class="section-kicker">FEATURED ROSTER</div>
+   <h2>LEGENDARY CHARACTERS</h2>
+   <p>Meet some of the most iconic characters in anime.</p>
+  </div>
+  <a href="characters.html" class="btn btn-outline">VIEW ALL CHARACTERS ↗</a>
+ </div>
+
+ <div class="character-grid">
+
+  <article class="character" onclick="openCharacter('Madara')">
+   <img src="images/madara.png" alt="Madara Uchiha" loading="lazy">
+   <div class="character-info">
+    <span class="character-tag">NARUTO</span>
+    <h3>Madara Uchiha</h3>
+    <p>The Legendary Ghost of the Uchiha</p>
+    <a class="view-link" href="characters.html?profile=Madara%20Uchiha" onclick="event.stopPropagation()">VIEW PROFILE <span>↗</span></a>
+   </div>
+  </article>
+
+  <article class="character" onclick="openCharacter('Naruto')">
+   <img src="images/naruto.png" alt="Naruto Uzumaki" loading="lazy">
+   <div class="character-info">
+    <span class="character-tag">NARUTO</span>
+    <h3>Naruto Uzumaki</h3>
+    <p>The Seventh Hokage</p>
+    <a class="view-link" href="characters.html?profile=Naruto%20Uzumaki" onclick="event.stopPropagation()">VIEW PROFILE <span>↗</span></a>
+   </div>
+  </article>
+
+  <article class="character" onclick="openCharacter('Gojo')">
+   <img src="images/gojo.png" alt="Gojo Satoru" loading="lazy">
+   <div class="character-info">
+    <span class="character-tag">JUJUTSU KAISEN</span>
+    <h3>Gojo Satoru</h3>
+    <p>The Strongest Modern Sorcerer</p>
+    <a class="view-link" href="characters.html?profile=Gojo%20Satoru" onclick="event.stopPropagation()">VIEW PROFILE <span>↗</span></a>
+   </div>
+  </article>
+
+  <article class="character" onclick="openCharacter('Ichigo')">
+   <img src="images/ichigo.png" alt="Ichigo Kurosaki" loading="lazy">
+   <div class="character-info">
+    <span class="character-tag">BLEACH</span>
+    <h3>Ichigo Kurosaki</h3>
+    <p>The Substitute Soul Reaper</p>
+    <a class="view-link" href="characters.html?profile=Ichigo%20Kurosaki" onclick="event.stopPropagation()">VIEW PROFILE <span>↗</span></a>
+   </div>
+  </article>
+
+  <article class="character" onclick="openCharacter('Luffy')">
+   <img src="images/luffy.png" alt="Monkey D. Luffy" loading="lazy">
+   <div class="character-info">
+    <span class="character-tag">ONE PIECE</span>
+    <h3>Monkey D. Luffy</h3>
+    <p>The Future Pirate King</p>
+    <a class="view-link" href="characters.html?profile=Monkey%20D.%20Luffy" onclick="event.stopPropagation()">VIEW PROFILE <span>↗</span></a>
+   </div>
+  </article>
+
+  <article class="character" onclick="openCharacter('Eren')">
+   <img src="images/eren.png" alt="Eren Yeager" loading="lazy">
+   <div class="character-info">
+    <span class="character-tag">ATTACK ON TITAN</span>
+    <h3>Eren Yeager</h3>
+    <p>The Attack Titan</p>
+    <a class="view-link" href="characters.html?profile=Eren%20Yeager" onclick="event.stopPropagation()">VIEW PROFILE <span>↗</span></a>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<div class="database-strip">
+ <div>
+  <h3>THE COMPLETE CHARACTER DATABASE</h3>
+  <p>Explore character profiles, abilities, anime origins and detailed information.</p>
+ </div>
+ <a href="characters.html" class="btn btn-primary">OPEN DATABASE ↗</a>
+</div>
+
+<section class="section">
+ <div class="section-heading">
+  <div>
+   <div class="section-kicker">EXPLORE MORE</div>
+   <h2>YOUR ANIME DESTINATION</h2>
+   <p>Discover more features inside ANIME WORLD.</p>
+  </div>
+ </div>
+
+ <div class="feature-grid">
+
+  <div class="feature-card">
+   <div class="feature-icon">⚔️</div>
+   <h3>POWER RANKINGS</h3>
+   <p>Explore character rankings, abilities, feats and strength comparisons.</p>
+   <a href="rankings.html">EXPLORE RANKINGS ↗</a>
+  </div>
+
+  <div class="feature-card">
+   <div class="feature-icon">🔥</div>
+   <h3>BATTLE ARENA</h3>
+   <p>Compare two characters across different combat attributes and abilities.</p>
+   <a href="battle.html">ENTER BATTLE ARENA ↗</a>
+  </div>
+
+  <div class="feature-card">
+   <div class="feature-icon">🎴</div>
+   <h3>ANIME LIBRARY</h3>
+   <p>Explore anime universes, discover series and enter their worlds.</p>
+   <a href="library.html">EXPLORE ANIME ↗</a>
+  </div>
+
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <strong>ANIME <span>WORLD</span></strong>
+ <p>Explore. Discover. Compare. Experience Anime.</p>
+ <p>© 2026 ANIME WORLD</p>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("show");
+}
+
+const characterProfiles = {
+ Madara:"Madara Uchiha",
+ Naruto:"Naruto Uzumaki",
+ Gojo:"Gojo Satoru",
+ Ichigo:"Ichigo Kurosaki",
+ Luffy:"Monkey D. Luffy",
+ Eren:"Eren Yeager"
+};
+
+function openCharacter(name){
+ const fullName=characterProfiles[name]||name;
+ window.location.href="characters.html?profile="+encodeURIComponent(fullName);
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("show");
+ });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Database | ANIME WORLD</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --red:#e50925;--red2:#ff405a;--bg:#080808;
+ --panel:#141414;--muted:#999;--border:#303030;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:#f5f5f5;font-family:Poppins,sans-serif}
+header{
+ background:#101010;border-bottom:1px solid #292929;
+ padding:18px 7%;display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
+}
+.logo{font-family:Orbitron,sans-serif;font-size:22px;font-weight:800;color:var(--red2);letter-spacing:2px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#ccc;font-size:12px}
+nav a:hover{color:var(--red2)}
+.hero{
+ padding:65px 15px 55px;text-align:center;
+ background:radial-gradient(ellipse at top,#48000c,#170006 50%,#080808 85%);
+}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(28px,5vw,48px);letter-spacing:3px}
+.hero h1 span{color:var(--red2)}
+.hero p{color:#aaa;font-size:13px;margin-top:13px}
+.container{width:92%;max-width:1150px;margin:35px auto 70px}
+.section-title{font-family:Orbitron,sans-serif;font-size:16px;color:var(--red2);letter-spacing:1px;margin-bottom:18px}
+.search-area{display:flex;gap:12px;margin-bottom:20px}
+.search-area input{
+ flex:1;min-width:0;background:#151515;border:1px solid #383838;
+ padding:14px;border-radius:8px;color:white;font-family:Poppins,sans-serif;outline:none;
+}
+.search-area input:focus{border-color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:25px}
+.filter-btn{
+ background:#171717;border:1px solid #383838;color:#ccc;
+ padding:9px 15px;border-radius:20px;font-size:11px;cursor:pointer;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--red);border-color:var(--red);color:white}
+
+.character-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.character-card{
+ background:linear-gradient(145deg,#191919,#101010);
+ border:1px solid #303030;border-radius:11px;overflow:hidden;transition:.25s;
+}
+.character-card:hover{
+ transform:translateY(-5px);border-color:var(--red);
+ box-shadow:0 8px 25px #e5092520;
+}
+.character-art{
+ height:260px;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle,#57000e,#1c0006 60%,#101010);
+ position:relative;overflow:hidden;
+}
+.character-art img{
+ position:absolute;inset:0;
+ display:block;width:100%;height:100%;
+ object-fit:cover;object-position:center 25%;
+ z-index:1;transition:transform .35s ease;
+}
+.character-card:hover .character-art img{transform:scale(1.06)}
+.character-art span{
+ display:none;position:absolute;z-index:2;
+ font-family:Orbitron,sans-serif;font-size:46px;font-weight:800;
+ color:#ff536b;text-shadow:0 0 25px #ff002f77;
+}
+.character-art small{
+ position:absolute;z-index:3;bottom:10px;right:11px;
+ font-size:9px;color:#fff;letter-spacing:1px;
+ text-shadow:0 1px 5px #000;
+}
+.card-content{padding:15px}
+.card-content h3{font-family:Orbitron,sans-serif;font-size:13px;margin-bottom:6px}
+.anime-name{color:#aaa;font-size:10px;margin-bottom:12px}
+.tier{
+ display:inline-block;padding:5px 9px;background:#31000a;
+ border:1px solid #8b1229;border-radius:5px;color:#ff7184;font-size:9px;margin-bottom:12px;
+}
+.card-content p{color:#aaa;font-size:11px;line-height:1.7;min-height:55px}
+.view-btn{
+ width:100%;margin-top:14px;padding:10px;border:1px solid #6c1021;
+ background:#270009;color:white;border-radius:6px;
+ font-family:Orbitron,sans-serif;font-size:10px;cursor:pointer;
+}
+.view-btn:hover{background:var(--red)}
+.no-results{display:none;text-align:center;padding:50px 10px;color:#aaa}
+footer{border-top:1px solid #292929;padding:23px;text-align:center;color:#777;font-size:11px}
+
+.modal{display:none;position:fixed;inset:0;z-index:100;background:#000e;padding:20px;overflow-y:auto}
+.modal-content{
+ max-width:750px;margin:35px auto;background:#131313;
+ border:1px solid #6c1021;border-radius:13px;padding:25px;position:relative;
+}
+.close-btn{position:absolute;top:13px;right:16px;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.profile-heading{display:flex;align-items:center;gap:20px;padding-bottom:22px;border-bottom:1px solid #333}
+.profile-avatar{
+ min-width:110px;width:110px;height:110px;border-radius:10px;overflow:hidden;
+ display:flex;justify-content:center;align-items:center;background:radial-gradient(circle,#650014,#170006);
+ color:#ff536b;font-family:Orbitron,sans-serif;font-size:35px;font-weight:800;
+}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.profile-heading h2{font-family:Orbitron,sans-serif;font-size:20px;margin-bottom:7px}
+.profile-heading p{color:#aaa;font-size:12px}
+.profile-section{margin-top:22px}
+.profile-section h3{font-family:Orbitron,sans-serif;font-size:12px;color:var(--red2);margin-bottom:10px;letter-spacing:1px}
+.profile-section p{color:#ccc;font-size:12px;line-height:1.9}
+.profile-section ul{padding-left:18px;color:#ccc;font-size:12px;line-height:2}
+.profile-disclaimer{margin-top:20px;color:#777;font-size:10px;line-height:1.8;border-top:1px solid #333;padding-top:15px}
+
+@media(max-width:900px){.character-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+ header{justify-content:center}
+ .character-grid{grid-template-columns:repeat(2,1fr)}
+ .profile-heading{align-items:flex-start}
+ .profile-avatar{min-width:75px;width:75px;height:75px;font-size:26px}
+ .profile-heading h2{font-size:15px}
+}
+@media(max-width:400px){
+ .character-grid{grid-template-columns:1fr}
+ .character-art{height:230px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">ANIME WORLD</div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="library.html">Library</a>
+  <a href="character-hub.html">Character Universe</a>
+  <a href="characters.html">Characters</a>
+  <a href="rankings.html">Rankings</a>
+  <a href="battle.html">Battle Arena</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>CHARACTER <span>DATABASE</span></h1>
+ <p>Discover the legends, abilities and stories behind your favourite anime characters.</p>
+</section>
+
+<main class="container">
+ <h2 class="section-title">EXPLORE CHARACTERS</h2>
+ <div class="search-area">
+  <input type="text" id="searchInput" placeholder="Search character or anime..." oninput="renderCharacters()">
+ </div>
+
+ <div class="filters" id="filters">
+  <button class="filter-btn active" data-filter="All">ALL</button>
+  <button class="filter-btn" data-filter="Naruto">NARUTO</button>
+  <button class="filter-btn" data-filter="JJK">JJK</button>
+  <button class="filter-btn" data-filter="Bleach">BLEACH</button>
+  <button class="filter-btn" data-filter="One Piece">ONE PIECE</button>
+  <button class="filter-btn" data-filter="Demon Slayer">DEMON SLAYER</button>
+  <button class="filter-btn" data-filter="AOT">ATTACK ON TITAN</button>
+ </div>
+
+ <div class="character-grid" id="characterGrid"></div>
+ <div class="no-results" id="noResults">No characters found. Try another search.</div>
+</main>
+
+<div class="modal" id="profileModal" onclick="closeOutside(event)">
+ <div class="modal-content">
+  <button class="close-btn" onclick="closeProfile()">×</button>
+  <div class="profile-heading">
+   <div class="profile-avatar" id="profileAvatar"></div>
+   <div>
+    <h2 id="profileName"></h2>
+    <p id="profileAnime"></p>
+    <span class="tier" id="profileTier"></span>
+   </div>
+  </div>
+  <div class="profile-section"><h3>CHARACTER OVERVIEW</h3><p id="profileOverview"></p></div>
+  <div class="profile-section"><h3>ABILITIES & TECHNIQUES</h3><ul id="profileAbilities"></ul></div>
+  <div class="profile-section"><h3>STRENGTHS</h3><p id="profileStrengths"></p></div>
+  <div class="profile-section"><h3>LIMITATIONS</h3><p id="profileWeaknesses"></p></div>
+  <div class="profile-section"><h3>NOTABLE FEATS</h3><ul id="profileFeats"></ul></div>
+  <div class="profile-disclaimer">
+   Character descriptions are based on story material. Power tiers are editorial classifications, not official author rankings. Different forms and story versions can change a character's capabilities.
+  </div>
+ </div>
+</div>
+
+<footer>© 2026 ANIME WORLD | CHARACTER DATABASE</footer>
+
+<script>
+const characters = [
+{
+name:"Naruto Uzumaki",anime:"Naruto",filter:"Naruto",initial:"N",tier:"TOP TIER",
+overview:"The Seventh Hokage and one of the most powerful shinobi of his generation. His Six Paths Sage Mode combines extraordinary chakra, sensory abilities and versatile combat techniques.",
+abilities:["Six Paths Sage Mode","Shadow Clone Technique","Rasenshuriken","Tailed Beast powers","Truth-Seeking Orbs in relevant forms"],
+strengths:"Enormous chakra reserves, speed, endurance, adaptability and a wide range of techniques.",
+weaknesses:"Different forms have different limitations. Baryon Mode, for example, has a severe time restriction.",
+feats:["Fought powerful Ten-Tails-level opponents.","Played a decisive role in the Fourth Great Ninja War.","Achieved extraordinary combat feats using Six Paths power."]
+},
+{
+name:"Sasuke Uchiha",anime:"Naruto",filter:"Naruto",initial:"S",tier:"TOP TIER",
+overview:"An elite shinobi of the Uchiha clan, known for his Sharingan, Rinnegan abilities and exceptional tactical thinking.",
+abilities:["Sharingan","Rinnegan in relevant forms","Susanoo","Amaterasu","Amenotejikara in relevant forms"],
+strengths:"Battle IQ, space-time techniques, precision and versatility.",
+weaknesses:"Some of his strongest techniques have significant chakra and usage limitations.",
+feats:["Fought alongside Naruto against major war-level threats.","Mastered powerful ocular techniques.","Demonstrated exceptional tactical combat ability."]
+},
+{
+name:"Madara Uchiha",anime:"Naruto",filter:"Naruto",initial:"M",tier:"TOP TIER",
+overview:"A legendary Uchiha warrior whose different forms grant him immense power, advanced ocular abilities and battlefield control.",
+abilities:["Sharingan","Rinnegan","Susanoo","Limbo in relevant form","Wood Release in relevant form"],
+strengths:"Experience, destructive power, battlefield awareness and powerful defensive options.",
+weaknesses:"His capabilities vary significantly between his different story forms.",
+feats:["Battled the Allied Shinobi Forces.","Used Susanoo on an enormous scale.","Reached an exceptionally powerful Ten-Tails form."]
+},
+{
+name:"Kakashi Hatake",anime:"Naruto",filter:"Naruto",initial:"K",tier:"HIGH TIER",
+overview:"The Copy Ninja is renowned for his intelligence, adaptability and mastery of numerous shinobi techniques.",
+abilities:["Lightning Blade","Sharingan in earlier forms","Kamui in relevant forms","Multiple elemental techniques"],
+strengths:"Battle IQ, tactical planning, versatility and experience.",
+weaknesses:"Stamina and access to certain ocular abilities depend on the version.",
+feats:["Led Team 7 through numerous dangerous missions.","Fought major threats during the Fourth Great Ninja War.","Demonstrated exceptional leadership and tactical skill."]
+},
+{
+name:"Gojo Satoru",anime:"JJK",filter:"JJK",initial:"G",tier:"TOP TIER",
+overview:"A special-grade sorcerer whose Limitless technique and Six Eyes make him an exceptional fighter.",
+abilities:["Infinity","Blue","Red","Hollow Purple","Unlimited Void"],
+strengths:"Defensive abilities, spatial manipulation, cursed energy efficiency and domain techniques.",
+weaknesses:"His abilities have specific mechanics and conditions. Infinity should not be treated as an automatic answer to every possible attack.",
+feats:["Defeated powerful cursed spirits.","Demonstrated exceptional domain control.","Displayed extraordinary mastery of Limitless."]
+},
+{
+name:"Yuji Itadori",anime:"JJK",filter:"JJK",initial:"Y",tier:"HIGH TIER",
+overview:"The central protagonist of Jujutsu Kaisen, known for his physical strength, determination and close-combat skill.",
+abilities:["Divergent Fist","Black Flash","Blood Manipulation in later story material","Shrine in later story material"],
+strengths:"Hand-to-hand combat, endurance, adaptability and strong combat instincts.",
+weaknesses:"His abilities and experience develop significantly over the course of the story.",
+feats:["Survived numerous high-level cursed spirit encounters.","Landed multiple Black Flash attacks.","Developed a broader set of techniques in later story material."]
+},
+{
+name:"Ryomen Sukuna",anime:"JJK",filter:"JJK",initial:"S",tier:"TOP TIER",
+overview:"Known as the King of Curses, Sukuna possesses devastating cursed techniques and exceptional combat knowledge.",
+abilities:["Dismantle","Cleave","Malevolent Shrine","Reverse Cursed Technique","World-cutting slash in relevant story circumstances"],
+strengths:"Technique mastery, battle intelligence, destructive output and adaptability.",
+weaknesses:"Specific techniques have conditions and costs. His capabilities also depend on the version being considered.",
+feats:["Overpowered numerous powerful sorcerers.","Displayed exceptional domain expertise.","Used a space-targeting slash under specific conditions."]
+},
+{
+name:"Ichigo Kurosaki",anime:"Bleach",filter:"Bleach",initial:"I",tier:"TOP TIER",
+overview:"A Soul Reaper with several powerful heritage-based abilities, immense spiritual power and extraordinary swordsmanship.",
+abilities:["Zangetsu","Bankai","Hollow powers","Quincy heritage","Getsuga Tensho"],
+strengths:"Spiritual pressure, speed, swordsmanship and tremendous combat potential.",
+weaknesses:"His abilities and power presentation change across the story's different stages.",
+feats:["Fought major Soul Society threats.","Battled exceptionally powerful enemies.","Reached a form combining multiple aspects of his heritage."]
+},
+{
+name:"Sosuke Aizen",anime:"Bleach",filter:"Bleach",initial:"A",tier:"TOP TIER",
+overview:"A highly intelligent former captain whose Kyoka Suigetsu and enormous spiritual power make him a formidable opponent.",
+abilities:["Kyoka Suigetsu","Kido","High-level swordsmanship","Hogyoku evolution in relevant story forms"],
+strengths:"Deception, intelligence, spiritual power and long-term planning.",
+weaknesses:"His abilities have specific conditions and can be affected by unusual circumstances.",
+feats:["Manipulated major events across Soul Society.","Fought powerful opponents.","Displayed exceptional mastery of spiritual techniques."]
+},
+{
+name:"Monkey D. Luffy",anime:"One Piece",filter:"One Piece",initial:"L",tier:"TOP TIER",
+overview:"The captain of the Straw Hat Pirates, known for his creativity, Haki and the extraordinary abilities of Gear Fifth.",
+abilities:["Gear Fifth","Advanced Armament Haki","Advanced Conqueror's Haki","Future Sight"],
+strengths:"Creativity, adaptability, Haki and unpredictable combat.",
+weaknesses:"Some transformations and advanced techniques are demanding to maintain.",
+feats:["Defeated major New World opponents.","Mastered advanced forms of Haki.","Awakened his Devil Fruit in Gear Fifth."]
+},
+{
+name:"Roronoa Zoro",anime:"One Piece",filter:"One Piece",initial:"Z",tier:"HIGH TIER",
+overview:"The Straw Hat swordsman is known for exceptional endurance, powerful sword techniques and determination.",
+abilities:["Three Sword Style","Advanced Armament Haki","Conqueror's Haki","King of Hell techniques"],
+strengths:"Swordsmanship, offensive power, endurance and resolve.",
+weaknesses:"His specialised sword-based fighting style offers a narrower toolkit than some versatile fighters.",
+feats:["Defeated powerful New World opponents.","Demonstrated advanced Haki.","Survived extremely demanding battles."]
+},
+{
+name:"Nami",anime:"One Piece",filter:"One Piece",initial:"N",tier:"SPECIALIST",
+overview:"The Straw Hat Pirates' navigator. Nami combines exceptional navigation, weather knowledge and tactical intelligence with the Clima-Tact and Zeus.",
+abilities:["Clima-Tact","Sorcery Clima-Tact","Zeus","Weather manipulation","Navigation expertise"],
+strengths:"Battlefield awareness, weather-based attacks, intelligence and navigation.",
+weaknesses:"She is less physically durable than the crew's frontline fighters and relies heavily on her equipment and tactical positioning.",
+feats:["Navigated the Grand Line and New World.","Used weather-based techniques against powerful enemies.","Developed a powerful partnership with Zeus."]
+},
+{
+name:"Sanji",anime:"One Piece",filter:"One Piece",initial:"S",tier:"TOP TIER",
+overview:"The Straw Hats' cook and one of the crew's leading fighters. Sanji combines extraordinary kicking techniques with enhanced physical abilities and Haki.",
+abilities:["Black Leg Style","Diable Jambe","Ifrit Jambe","Observation Haki","Armament Haki","Germa-enhanced physical abilities"],
+strengths:"Speed, aerial mobility, powerful kicks, observation and exceptional physical resilience.",
+weaknesses:"His fighting style is primarily close-range and he follows a personal code that prevents him from attacking women.",
+feats:["Defeated Queen during the Onigashima raid.","Demonstrated extraordinary speed and durability.","Awakened enhanced physical abilities during the Wano storyline."]
+},
+{
+name:"Shanks",anime:"One Piece",filter:"One Piece",initial:"S",tier:"TOP TIER",
+overview:"Captain of the Red Hair Pirates and one of the Four Emperors. Shanks is renowned for his extraordinary Haki and influence across the seas.",
+abilities:["Conqueror's Haki","Advanced Armament Haki","Observation Haki","Supreme-grade swordsmanship"],
+strengths:"Haki mastery, combat instincts, intimidation and precision.",
+weaknesses:"His full combat ability and complete technique set have not been revealed in detail.",
+feats:["Stopped the Marineford conflict through his intervention.","Defeated Eustass Kid and Killer with a decisive attack.","Demonstrated exceptional Conqueror's Haki over a great distance."]
+},
+{
+name:"Marshall D. Teach (Blackbeard)",anime:"One Piece",filter:"One Piece",initial:"B",tier:"TOP TIER",
+overview:"The captain of the Blackbeard Pirates and an Emperor. Teach possesses two exceptionally dangerous Devil Fruit powers.",
+abilities:["Yami Yami no Mi","Gura Gura no Mi","Devil Fruit power nullification through darkness contact","Haki"],
+strengths:"Destructive power, unusual Devil Fruit combination, durability and strategic opportunism.",
+weaknesses:"His darkness power draws attacks toward him and he can experience greater pain from attacks. His complete Haki capabilities remain unclear.",
+feats:["Acquired two Devil Fruit powers.","Became one of the Four Emperors.","Defeated powerful opponents and established a major pirate crew."]
+},
+{
+name:"Portgas D. Ace",anime:"One Piece",filter:"One Piece",initial:"A",tier:"HIGH TIER",
+overview:"Luffy's sworn brother and former commander of the Whitebeard Pirates' Second Division. Ace wielded the Flame-Flame Fruit.",
+abilities:["Mera Mera no Mi","Fire Fist","Haki","Exceptional physical combat"],
+strengths:"Large-scale fire attacks, offensive pressure, determination and combat experience.",
+weaknesses:"His Devil Fruit is vulnerable to natural counters such as water-based circumstances and stronger opposing abilities. His story version matters when comparing him.",
+feats:["Became a commander in the Whitebeard Pirates.","Battled powerful New World pirates.","Earned a major reputation as a powerful Logia user."]
+},
+{
+name:"Tanjiro Kamado",anime:"Demon Slayer",filter:"Demon Slayer",initial:"T",tier:"HIGH TIER",
+overview:"A determined Demon Slayer who develops exceptional swordsmanship and heightened perception.",
+abilities:["Water Breathing","Hinokami Kagura","Transparent World in relevant story circumstances","Selfless State in relevant story circumstances"],
+strengths:"Technique, perception, adaptability and determination.",
+weaknesses:"His physical and destructive scale is limited compared with characters from many other anime settings.",
+feats:["Overcame powerful demons.","Improved his breathing and sword techniques.","Demonstrated exceptional perception in battle."]
+},
+{
+name:"Yoriichi Tsugikuni",anime:"Demon Slayer",filter:"Demon Slayer",initial:"Y",tier:"TOP TIER",
+overview:"A legendary swordsman whose mastery of Sun Breathing places him among the most exceptional figures in Demon Slayer history.",
+abilities:["Sun Breathing","Transparent World","Selfless State","Demon Slayer Mark"],
+strengths:"Swordsmanship, precision, perception and extraordinary speed.",
+weaknesses:"His power should be judged within the setting's own scale rather than assumed to match unrelated universes.",
+feats:["Overwhelmed powerful demon opponents.","Created the foundation for later breathing styles.","Left a lasting impact on Demon Slayer history."]
+},
+{
+name:"Levi Ackerman",anime:"Attack on Titan",filter:"AOT",initial:"L",tier:"ELITE HUMAN",
+overview:"An exceptional soldier whose Ackerman abilities, precision and combat experience make him one of humanity's strongest fighters.",
+abilities:["Ackerman combat abilities","ODM gear","Exceptional swordsmanship","Tactical battlefield movement"],
+strengths:"Agility, precision, experience and fast decision-making.",
+weaknesses:"He remains dependent on equipment and has human physical limitations.",
+feats:["Defeated dangerous Titan threats.","Played major roles in humanity's battles.","Demonstrated extraordinary combat precision."]
+},
+{
+name:"Eren Yeager",anime:"Attack on Titan",filter:"AOT",initial:"E",tier:"TITAN POWER",
+overview:"A central figure in Attack on Titan whose Titan transformations give him major destructive and battlefield capabilities.",
+abilities:["Attack Titan","Founding Titan in relevant story circumstances","War Hammer Titan abilities","Hardening"],
+strengths:"Titan power, battlefield impact and large-scale destructive potential.",
+weaknesses:"His capabilities differ significantly by form and story stage.",
+feats:["Fought numerous Titan opponents.","Used multiple Titan abilities.","Played a central role in the story's largest conflicts."]
+}
+];
+
+const characterImages = {
+ "Naruto Uzumaki":"naruto.png",
+ "Sasuke Uchiha":"sasuke.png",
+ "Madara Uchiha":"madara.png",
+ "Kakashi Hatake":"kakashi.png",
+ "Gojo Satoru":"gojo.png",
+ "Yuji Itadori":"yuji.png",
+ "Ryomen Sukuna":"sukuna.png",
+ "Ichigo Kurosaki":"ichigo.png",
+ "Sosuke Aizen":"aizen.png",
+ "Monkey D. Luffy":"luffy.png",
+ "Roronoa Zoro":"zoro.png",
+ "Nami":"nami.png",
+ "Sanji":"sanji.png",
+ "Shanks":"shanks.png",
+ "Marshall D. Teach (Blackbeard)":"blackbeard.png",
+ "Portgas D. Ace":"ACE.png",
+ "Tanjiro Kamado":"tanjiro.png",
+ "Yoriichi Tsugikuni":"yoriichi.png",
+ "Levi Ackerman":"levi.png",
+ "Eren Yeager":"eren.png"
+};
+
+characters.forEach(character=>{
+ character.image="images/"+characterImages[character.name];
+});
+
+let currentFilter="All";
+
+function renderCharacters(){
+ const query=document.getElementById("searchInput").value.toLowerCase().trim();
+ const grid=document.getElementById("characterGrid");
+ grid.innerHTML="";
+
+ const filtered=characters.filter(c=>{
+  const matchesFilter=currentFilter==="All"||c.filter===currentFilter;
+  const matchesSearch=c.name.toLowerCase().includes(query)||c.anime.toLowerCase().includes(query);
+  return matchesFilter&&matchesSearch;
+ });
+
+ filtered.forEach(c=>{
+  const index=characters.indexOf(c);
+  const card=document.createElement("article");
+  card.className="character-card";
+
+  card.innerHTML=`
+   <div class="character-art">
+    <img src="${c.image}" alt="${c.name}"
+     onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span>${c.initial}</span>
+    <small>${c.anime.toUpperCase()}</small>
+   </div>
+   <div class="card-content">
+    <h3>${c.name}</h3>
+    <div class="anime-name">${c.anime}</div>
+    <span class="tier">${c.tier}</span>
+    <p>${c.overview}</p>
+    <button class="view-btn" onclick="openProfile(${index})">VIEW PROFILE</button>
+   </div>`;
+
+  grid.appendChild(card);
+ });
+
+ document.getElementById("noResults").style.display=filtered.length?"none":"block";
+}
+
+document.querySelectorAll(".filter-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  currentFilter=btn.dataset.filter;
+  renderCharacters();
+ });
+});
+
+function openProfile(index){
+ const c=characters[index];
+ const avatar=document.getElementById("profileAvatar");
+ avatar.innerHTML="";
+
+ const img=document.createElement("img");
+ img.src=c.image;
+ img.alt=c.name;
+ img.onerror=()=>{
+  avatar.textContent=c.initial;
+ };
+ avatar.appendChild(img);
+
+ document.getElementById("profileName").textContent=c.name;
+ document.getElementById("profileAnime").textContent=c.anime;
+ document.getElementById("profileTier").textContent=c.tier;
+ document.getElementById("profileOverview").textContent=c.overview;
+ document.getElementById("profileStrengths").textContent=c.strengths;
+ document.getElementById("profileWeaknesses").textContent=c.weaknesses;
+
+ const abilities=document.getElementById("profileAbilities");
+ const feats=document.getElementById("profileFeats");
+ abilities.innerHTML="";
+ feats.innerHTML="";
+
+ c.abilities.forEach(item=>{
+  const li=document.createElement("li");
+  li.textContent=item;
+  abilities.appendChild(li);
+ });
+
+ c.feats.forEach(item=>{
+  const li=document.createElement("li");
+  li.textContent=item;
+  feats.appendChild(li);
+ });
+
+ document.getElementById("profileModal").style.display="block";
+ document.body.style.overflow="hidden";
+}
+
+function closeProfile(){
+ document.getElementById("profileModal").style.display="none";
+ document.body.style.overflow="auto";
+}
+
+function closeOutside(event){
+ if(event.target.id==="profileModal")closeProfile();
+}
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")closeProfile();
+});
+
+function loadCharacterFromURL(){
+ const params = new URLSearchParams(window.location.search);
+ const profileName = (params.get("profile") || "").trim();
+ const searchName = (params.get("search") || "").trim();
+ const animeName = (params.get("anime") || "").trim();
+
+ // Support both new ?profile= links and older Character Hub ?search= links.
+ const requestedName = profileName || searchName;
+ if(requestedName){
+  const normalized = requestedName.toLowerCase();
+  let profileIndex = characters.findIndex(character =>
+   character.name.toLowerCase() === normalized
+  );
+
+  if(profileIndex === -1){
+   profileIndex = characters.findIndex(character =>
+    character.name.toLowerCase().startsWith(normalized)
+   );
+  }
+
+  if(profileIndex === -1){
+   profileIndex = characters.findIndex(character =>
+    character.name.toLowerCase().includes(normalized)
+   );
+  }
+
+  if(profileIndex !== -1){
+   currentFilter = "All";
+   document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === "All");
+   });
+   document.getElementById("searchInput").value = "";
+   renderCharacters();
+   openProfile(profileIndex);
+   return;
+  }
+ }
+
+ if(animeName){
+  const matchingButton = [...document.querySelectorAll(".filter-btn")]
+   .find(btn => btn.dataset.filter.toLowerCase() === animeName.toLowerCase());
+
+  if(matchingButton){
+   document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+   matchingButton.classList.add("active");
+   currentFilter = matchingButton.dataset.filter;
+  }
+ }
+
+ if(searchName){
+  document.getElementById("searchInput").value = searchName;
+ }
+
+ renderCharacters();
+}
+
+loadCharacterFromURL();
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community | ANIME WORLD</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.community-page {
+    margin-left: 245px;
+    padding: 35px;
+    min-height: 100vh;
+    color: #eee;
+}
+.community-header {
+    margin-bottom: 30px;
+}
+.community-header h1 {
+    font-family: Orbitron, sans-serif;
+    color: #ff3030;
+    font-size: 30px;
+}
+.community-header p { color: #aaa; }
+.poll-card {
+    max-width: 760px;
+    background: linear-gradient(145deg,#191919,#0d0d0d);
+    border: 1px solid #383838;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 22px 0;
+}
+.poll-card h2 {
+    font-family: Orbitron,sans-serif;
+    font-size: 18px;
+    margin-top: 0;
+}
+.poll-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #242424;
+    padding: 13px;
+    border-radius: 8px;
+    margin: 10px 0;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+.poll-option:has(input:checked) {
+    border-color: #e32636;
+}
+.poll-option input { accent-color: #e32636; }
+.vote-btn {
+    background: #c91528;
+    border: 0;
+    color: white;
+    padding: 11px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 12px;
+}
+.vote-btn:disabled { opacity: .5; cursor: not-allowed; }
+.result-row { margin: 14px 0; }
+.result-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    color: #ddd;
+}
+.result-track {
+    background: #333;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+.result-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#8c0015,#ff3030);
+    border-radius: 20px;
+}
+.poll-message { color: #ff7373; margin-top: 12px; }
+.community-note {
+    color: #999;
+    font-size: 13px;
+    margin-top: 30px;
+}
+@media(max-width:750px) {
+    .community-page { margin-left: 0; padding: 22px; }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>ANIME WORLD</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html">Anime Library</a>
+        <a href="community.html" class="active">Community</a>
+    </nav>
+</aside>
+
+<main class="community-page">
+    <header class="community-header">
+        <h1>COMMUNITY ARENA</h1>
+        <p>Vote, share your choices and see what anime fans think.</p>
+    </header>
+
+    <div id="pollContainer"></div>
+
+    <p class="community-note">
+        Your votes are saved only in this browser on this device.
+        They are not shared with other visitors.
+    </p>
+</main>
+
+<script>
+const polls = [
+    {
+        id: "hokage",
+        question: "Who is the strongest Hokage?",
+        options: ["Hashirama", "Naruto", "Minato", "Tobirama"]
+    },
+    {
+        id: "anime",
+        question: "Which anime universe would you choose?",
+        options: ["Naruto", "One Piece", "Jujutsu Kaisen", "Bleach"]
+    },
+    {
+        id: "rivalry",
+        question: "Which rivalry is the most iconic?",
+        options: ["Naruto vs Sasuke", "Goku vs Vegeta", "Luffy vs Blackbeard", "Ichigo vs Ulquiorra"]
+    }
+];
+
+const container = document.getElementById("pollContainer");
+
+function getVotes(id) {
+    try {
+        return JSON.parse(localStorage.getItem("aw_poll_" + id)) || {};
+    } catch {
+        return {};
+    }
+}
+
+function getChoice(id) {
+    return localStorage.getItem("aw_voted_" + id);
+}
+
+function renderPolls() {
+    container.innerHTML = "";
+
+    polls.forEach(poll => {
+        const votes = getVotes(poll.id);
+        const total = Object.values(votes).reduce((sum, n) => sum + n, 0);
+        const choice = getChoice(poll.id);
+        const card = document.createElement("section");
+        card.className = "poll-card";
+
+        const heading = document.createElement("h2");
+        heading.textContent = poll.question;
+        card.appendChild(heading);
+
+        if (!choice) {
+            const form = document.createElement("form");
+            const group = "poll_" + poll.id;
+
+            poll.options.forEach((option, index) => {
+                const label = document.createElement("label");
+                label.className = "poll-option";
+
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = group;
+                radio.value = option;
+                radio.required = true;
+
+                const span = document.createElement("span");
+                span.textContent = option;
+
+                label.append(radio, span);
+                form.appendChild(label);
+            });
+
+            const button = document.createElement("button");
+            button.className = "vote-btn";
+            button.type = "submit";
+            button.textContent = "CAST YOUR VOTE";
+            form.appendChild(button);
+
+            form.addEventListener("submit", event => {
+                event.preventDefault();
+                const selected = form.querySelector("input:checked");
+                if (!selected) return;
+
+                const updated = getVotes(poll.id);
+                updated[selected.value] = (updated[selected.value] || 0) + 1;
+
+                localStorage.setItem("aw_poll_" + poll.id, JSON.stringify(updated));
+                localStorage.setItem("aw_voted_" + poll.id, selected.value);
+                renderPolls();
+            });
+
+            card.appendChild(form);
+        } else {
+            const message = document.createElement("p");
+            message.className = "poll-message";
+            message.textContent = "Your vote: " + choice;
+            card.appendChild(message);
+
+            poll.options.forEach(option => {
+                const count = votes[option] || 0;
+                const percent = total ? Math.round(count / total * 100) : 0;
+
+                const row = document.createElement("div");
+                row.className = "result-row";
+
+                const label = document.createElement("div");
+                label.className = "result-label";
+
+                const name = document.createElement("span");
+                name.textContent = option;
+
+                const score = document.createElement("span");
+                score.textContent = percent + "% (" + count + ")";
+
+                label.append(name, score);
+
+                const track = document.createElement("div");
+                track.className = "result-track";
+
+                const fill = document.createElement("div");
+                fill.className = "result-fill";
+                fill.style.width = percent + "%";
+
+                track.appendChild(fill);
+                row.append(label, track);
+                card.appendChild(row);
+            });
+
+            const totalText = document.createElement("p");
+            totalText.className = "community-note";
+            totalText.textContent = "Total votes on this browser: " + total;
+            card.appendChild(totalText);
+        }
+
+        container.appendChild(card);
+    });
+}
+
+renderPolls();
+</script>
+</body>
+</html>

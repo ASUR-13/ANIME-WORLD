@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Personality Test | ANIME WORLD</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+.personality-page{
+    margin-left:245px;
+    padding:35px;
+    min-height:100vh;
+}
+.header h1{
+    font-family:Orbitron,sans-serif;
+    color:#ed1727;
+    font-size:30px;
+}
+.header p{color:#aaa;margin-top:12px;line-height:1.7}
+.intro{
+    background:linear-gradient(120deg,#321017,#151010);
+    border:1px solid #70202b;
+    border-radius:12px;
+    padding:25px;
+    margin:25px 0;
+}
+.intro h2{font-family:Orbitron,sans-serif;font-size:19px}
+.intro p{color:#ccc;line-height:1.7;margin-top:10px}
+.progress-area{margin:25px 0}
+.progress-text{display:flex;justify-content:space-between;color:#aaa;margin-bottom:9px}
+.progress-bar{height:8px;background:#292929;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:#ed1727;transition:.3s}
+.question-card{
+    background:#151313;
+    border:1px solid #382124;
+    border-radius:12px;
+    padding:25px;
+    margin:20px 0;
+}
+.question-card h2{font-size:20px;margin-bottom:20px}
+.question-number{color:#ed1727;font-size:13px;margin-bottom:10px}
+.answers{display:grid;gap:12px}
+.answer{
+    padding:15px;
+    background:#211c1c;
+    border:1px solid #493136;
+    color:white;
+    text-align:left;
+    border-radius:7px;
+    cursor:pointer;
+    font:inherit;
+    transition:.2s;
+}
+.answer:hover{border-color:#ed1727;background:#35151b}
+.answer.selected{background:#69121d;border-color:#ed1727}
+.nav-buttons{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
+.action-btn{
+    padding:13px 23px;
+    border:0;
+    border-radius:6px;
+    background:#ed1727;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#333}
+.result{
+    display:none;
+    background:linear-gradient(145deg,#261015,#111);
+    border:1px solid #a21e30;
+    border-radius:14px;
+    padding:30px;
+    margin-top:25px;
+}
+.result h2{
+    font-family:Orbitron,sans-serif;
+    color:#ff3b4c;
+    font-size:27px;
+}
+.result .character{
+    font-size:38px;
+    margin:15px 0;
+}
+.result p{color:#ddd;line-height:1.8;margin-top:12px}
+.result h3{color:#ff7777;margin-top:22px}
+.result-score{
+    display:inline-block;
+    background:#55101b;
+    padding:10px 16px;
+    border-radius:7px;
+    margin-top:15px;
+    color:#ffb9c0;
+}
+@media(max-width:750px){
+    .personality-page{margin-left:0;padding:18px}
+    .header h1{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">ANIME <span>WORLD</span></div>
+    <nav>
+        <a href="index.html">⌂ Home</a>
+        <a href="library.html">▣ Anime Library</a>
+        <a href="index.html#battle">⚔ Battle Arena</a>
+        <a href="quiz.html">◉ Anime Quiz</a>
+        <a href="rankings.html">♛ Power Rankings</a>
+        <a href="personality.html" class="active">♙ Personality Test</a>
+        <a href="index.html#generator">⚄ Random Generator</a>
+        <a href="community.html">☷ Community</a>
+    </nav>
+</aside>
+
+<main class="personality-page">
+
+<div class="header">
+    <h1>ANIME PERSONALITY TEST</h1>
+    <p>Discover which legendary anime character matches your personality.</p>
+</div>
+
+<div class="intro" id="intro">
+    <h2>WHO ARE YOU IN THE ANIME WORLD?</h2>
+    <p>Answer 10 questions honestly. Your choices will determine which anime character best matches your personality.</p>
+    <p><strong>Characters:</strong> Naruto, Itachi, Gojo, Luffy, Kakashi and Tanjiro.</p>
+    <button class="action-btn" onclick="startTest()">START TEST →</button>
+</div>
+
+<div id="quizArea" style="display:none">
+
+<div class="progress-area">
+    <div class="progress-text">
+        <span id="progressLabel">Question 1 of 10</span>
+        <span id="progressPercent">10%</span>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+</div>
+
+<div class="question-card">
+    <div class="question-number" id="questionNumber">QUESTION 01</div>
+    <h2 id="questionText"></h2>
+    <div class="answers" id="answers"></div>
+</div>
+
+<div class="nav-buttons">
+    <button class="action-btn secondary" id="previousBtn" onclick="previousQuestion()">← BACK</button>
+    <button class="action-btn" id="nextBtn" onclick="nextQuestion()" disabled>NEXT →</button>
+</div>
+
+</div>
+
+<div class="result" id="result">
+    <p class="question-number">YOUR ANIME IDENTITY</p>
+    <h2 id="resultTitle"></h2>
+    <div class="character" id="resultIcon"></div>
+    <div class="result-score" id="resultScore"></div>
+
+    <h3>PERSONALITY PROFILE</h3>
+    <p id="resultDescription"></p>
+
+    <h3>YOUR GREATEST STRENGTHS</h3>
+    <p id="resultStrength"></p>
+
+    <h3>YOUR CHALLENGE</h3>
+    <p id="resultChallenge"></p>
+
+    <button class="action-btn" onclick="restartTest()">RETAKE TEST ↻</button>
+</div>
+
+</main>
+
+<script>
+const questions = [
+{
+q:"When facing a difficult challenge, what do you do?",
+a:[
+["Never give up, no matter what.","naruto"],
+["Observe everything and create a plan.","itachi"],
+["Stay confident and trust my abilities.","gojo"],
+["Jump in and face it directly.","luffy"],
+["Stay calm and find the smartest solution.","kakashi"],
+["Keep trying with discipline and determination.","tanjiro"]
+]},
+{
+q:"What matters most to you?",
+a:[
+["My friends and people I care about.","naruto"],
+["Protecting others, even silently.","itachi"],
+["Freedom and confidence.","gojo"],
+["Adventure and living without regrets.","luffy"],
+["Knowledge and responsibility.","kakashi"],
+["Kindness and protecting the innocent.","tanjiro"]
+]},
+{
+q:"How do you handle betrayal?",
+a:[
+["I try to understand and forgive.","naruto"],
+["I stay quiet and think carefully.","itachi"],
+["I keep my distance and move forward.","gojo"],
+["I get angry but protect my true friends.","luffy"],
+["I become cautious and observe.","kakashi"],
+["It hurts, but I try not to lose my kindness.","tanjiro"]
+]},
+{
+q:"What is your greatest strength?",
+a:[
+["Determination.","naruto"],
+["Intelligence.","itachi"],
+["Confidence.","gojo"],
+["Fearlessness.","luffy"],
+["Experience.","kakashi"],
+["Compassion.","tanjiro"]
+]},
+{
+q:"What role would you take in a team?",
+a:[
+["The motivator who never gives up.","naruto"],
+["The strategist behind the scenes.","itachi"],
+["The strongest frontline fighter.","gojo"],
+["The leader who inspires everyone.","luffy"],
+["The experienced mentor.","kakashi"],
+["The dependable team player.","tanjiro"]
+]},
+{
+q:"How do you react under pressure?",
+a:[
+["I push beyond my limits.","naruto"],
+["I analyse the situation first.","itachi"],
+["I remain confident and composed.","gojo"],
+["I trust my instincts.","luffy"],
+["I adapt to whatever happens.","kakashi"],
+["I focus and keep moving forward.","tanjiro"]
+]},
+{
+q:"Which quality do you admire most?",
+a:[
+["Perseverance.","naruto"],
+["Wisdom.","itachi"],
+["Independence.","gojo"],
+["Freedom.","luffy"],
+["Discipline.","kakashi"],
+["Empathy.","tanjiro"]
+]},
+{
+q:"What would you do if your friend needed help?",
+a:[
+["Do everything possible to save them.","naruto"],
+["Find a careful way to protect them.","itachi"],
+["Face the threat directly.","gojo"],
+["Never abandon them.","luffy"],
+["Make a plan to get everyone out safely.","kakashi"],
+["Help them with patience and courage.","tanjiro"]
+]},
+{
+q:"Choose your ideal fighting style.",
+a:[
+["Powerful attacks and endless determination.","naruto"],
+["Precise moves and clever strategies.","itachi"],
+["Overwhelming abilities and confidence.","gojo"],
+["Unpredictable and creative attacks.","luffy"],
+["Tactical moves and adaptability.","kakashi"],
+["Disciplined techniques and focused attacks.","tanjiro"]
+]},
+{
+q:"What do you want people to remember about you?",
+a:[
+["Someone who never gave up.","naruto"],
+["Someone who protected others.","itachi"],
+["Someone who lived confidently.","gojo"],
+["Someone who lived freely.","luffy"],
+["Someone who guided others.","kakashi"],
+["Someone who remained kind and strong.","tanjiro"]
+]}
+];
+
+const characters = {
+naruto:{
+name:"Naruto Uzumaki",
+icon:"🍥",
+description:"You are energetic, determined and deeply loyal. You believe that people can change and that hard work can overcome difficult circumstances.",
+strength:"Determination, loyalty, optimism and the ability to inspire others.",
+challenge:"Sometimes emotions and strong attachments can make difficult decisions harder."
+},
+itachi:{
+name:"Itachi Uchiha",
+icon:"🔴",
+description:"You are thoughtful, observant and strategic. You often consider the bigger picture and prefer careful decisions over unnecessary attention.",
+strength:"Intelligence, patience, observation and long-term thinking.",
+challenge:"You may carry too much responsibility alone instead of sharing your concerns."
+},
+gojo:{
+name:"Satoru Gojo",
+icon:"🔵",
+description:"You are confident, independent and playful. You enjoy challenges and are comfortable standing apart from the crowd.",
+strength:"Self-confidence, creativity, independence and quick thinking.",
+challenge:"Confidence can sometimes make it difficult to recognise when others need support."
+},
+luffy:{
+name:"Monkey D. Luffy",
+icon:"🏴‍☠️",
+description:"You are adventurous, straightforward and freedom-loving. You value friendship and prefer living life on your own terms.",
+strength:"Courage, honesty, loyalty and natural leadership.",
+challenge:"Acting on instinct can sometimes lead to overlooking important details."
+},
+kakashi:{
+name:"Kakashi Hatake",
+icon:"⚡",
+description:"You are calm, adaptable and observant. You prefer understanding a situation before taking action and value teamwork.",
+strength:"Experience, adaptability, tactical thinking and composure.",
+challenge:"You may sometimes hide your feelings or keep too much distance."
+},
+tanjiro:{
+name:"Tanjiro Kamado",
+icon:"☀️",
+description:"You are compassionate, disciplined and considerate. You try to understand people while remaining strong when circumstances become difficult.",
+strength:"Empathy, patience, courage and perseverance.",
+challenge:"Caring deeply for everyone can sometimes make it difficult to prioritise yourself."
+}
+};
+
+let currentQuestion=0;
+let answers=Array(questions.length).fill(null);
+
+function startTest(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("quizArea").style.display="block";
+    showQuestion();
+}
+
+function showQuestion(){
+    const q=questions[currentQuestion];
+    document.getElementById("questionNumber").textContent=
+        "QUESTION "+String(currentQuestion+1).padStart(2,"0");
+    document.getElementById("questionText").textContent=q.q;
+    document.getElementById("progressLabel").textContent=
+        "Question "+(currentQuestion+1)+" of "+questions.length;
+
+    const percent=((currentQuestion+1)/questions.length)*100;
+    document.getElementById("progressPercent").textContent=percent+"%";
+    document.getElementById("progressFill").style.width=percent+"%";
+
+    const container=document.getElementById("answers");
+    container.innerHTML="";
+
+    q.a.forEach((option,index)=>{
+        const btn=document.createElement("button");
+        btn.className="answer";
+        btn.textContent=String.fromCharCode(65+index)+". "+option[0];
+
+        if(answers[currentQuestion]===option[1]){
+            btn.classList.add("selected");
+        }
+
+        btn.onclick=()=>{
+            answers[currentQuestion]=option[1];
+            showQuestion();
+        };
+        container.appendChild(btn);
+    });
+
+    document.getElementById("previousBtn").disabled=currentQuestion===0;
+    document.getElementById("nextBtn").disabled=!answers[currentQuestion];
+    document.getElementById("nextBtn").textContent=
+        currentQuestion===questions.length-1?"SEE MY RESULT →":"NEXT →";
+}
+
+function nextQuestion(){
+    if(!answers[currentQuestion])return;
+
+    if(currentQuestion<questions.length-1){
+        currentQuestion++;
+        showQuestion();
+    }else{
+        showResult();
+    }
+}
+
+function previousQuestion(){
+    if(currentQuestion>0){
+        currentQuestion--;
+        showQuestion();
+    }
+}
+
+function showResult(){
+    const scores={
+        naruto:0,itachi:0,gojo:0,
+        luffy:0,kakashi:0,tanjiro:0
+    };
+
+    answers.forEach(answer=>{
+        if(answer)scores[answer]++;
+    });
+
+    const maxScore=Math.max(...Object.values(scores));
+    const winners=Object.keys(scores).filter(k=>scores[k]===maxScore);
+
+    // Deterministic tie-breaking keeps results consistent.
+    const winner=winners[0];
+    const character=characters[winner];
+
+    document.getElementById("quizArea").style.display="none";
+    const result=document.getElementById("result");
+    result.style.display="block";
+
+    document.getElementById("resultTitle").textContent=character.name;
+    document.getElementById("resultIcon").textContent=character.icon;
+    document.getElementById("resultScore").textContent=
+        "Personality Match: "+Math.round(maxScore/questions.length*100)+"%";
+    document.getElementById("resultDescription").textContent=character.description;
+    document.getElementById("resultStrength").textContent=character.strength;
+    document.getElementById("resultChallenge").textContent=character.challenge;
+
+    result.scrollIntoView({behavior:"smooth"});
+}
+
+function restartTest(){
+    currentQuestion=0;
+    answers=Array(questions.length).fill(null);
+    document.getElementById("result").style.display="none";
+    document.getElementById("intro").style.display="block";
+    document.getElementById("quizArea").style.display="none";
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
